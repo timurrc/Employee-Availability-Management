@@ -1,6 +1,5 @@
 import Skeleton, { Delayed } from "@/components/ui/Skeleton/Skeleton";
 
-/** Fallback для Suspense: каркас остаётся, в контенте — скелетон заголовка и трёх строк */
 const PageLoader = () => {
   return (
     <div role="status" aria-label="Загрузка" className="flex flex-col gap-6">

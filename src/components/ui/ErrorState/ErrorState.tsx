@@ -4,15 +4,11 @@ import Button from "@/components/ui/Button/Button";
 import { cn } from "@/utils/cn";
 
 interface ErrorStateProps {
-  /** «Не удалось загрузить {what}» */
   what: string;
-  /** Причина, если известна */
   reason?: string;
   onRetry?: () => void;
   isRetrying?: boolean;
-  /** Внутри карточки — в строку; страница — по центру */
   compact?: boolean;
-  /** Дополнительное действие рядом с «Повторить» */
   extra?: ReactNode;
   className?: string;
 }

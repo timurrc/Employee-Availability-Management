@@ -35,7 +35,6 @@ describe("DeadlinesPage", () => {
   });
 
   it("с учётом отсутствия исполнителя", async () => {
-    // Отпуск Кузнецова в моках — с +5 по +18 день от сегодня: старт берём внутри него
     const from = shiftISODate(todayISO(), 6);
     renderWithProviders(<DeadlinesPage />, {
       route: `/deadlines?from=${from}&days=3&employee=e19`,

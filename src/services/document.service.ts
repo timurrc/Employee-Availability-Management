@@ -24,7 +24,6 @@ export const DocumentService = {
     return data;
   },
 
-  /** Сохранить маршрут черновика */
   saveRoute: async (id: string, dto: IRouteDto) => {
     const { data } = await api.put<IDocument>(`/documents/${id}/route`, dto);
     return data;
@@ -35,7 +34,6 @@ export const DocumentService = {
     return data;
   },
 
-  /** Передать этап заместителю, вернуть или «Оставить и ждать выхода» */
   patchStep: async (id: string, stepId: string, dto: IStepPatchDto) => {
     const { data } = await api.patch<IDocument>(`/documents/${id}/steps/${stepId}`, dto);
     return data;

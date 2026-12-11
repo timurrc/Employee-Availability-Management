@@ -8,16 +8,13 @@ import { rejectSchema } from "@/schemas/vacation.schema";
 import type { IRejectForm } from "@/types/absence.types";
 
 interface RejectDialogProps {
-  /** «Петров А. · 20–28 февр.» */
   subject: string;
-  /** Заголовок диалога: по умолчанию «Отклонить заявку» */
   title?: string;
   isPending: boolean;
   onConfirm: (reason: string) => void;
   onClose: () => void;
 }
 
-/** Отклонение заявки или документа — с обязательной причиной: автор её увидит */
 const RejectDialog = ({
   subject,
   title = "Отклонить заявку",

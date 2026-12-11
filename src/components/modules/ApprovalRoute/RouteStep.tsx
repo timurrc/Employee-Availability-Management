@@ -32,21 +32,17 @@ interface RouteStepProps extends RouteStepHandlers {
   index: number;
   total: number;
   deadline?: IRouteStepDeadline;
-  /** Нерешённая проблема этапа: отсутствует / уйдёт / некому замещать */
   issue?: IRouteIssue;
   calendar: CalendarIndex;
   today: ISODate;
   employees: IEmployee[];
   employeeById: (id: string) => IEmployee | undefined;
-  /** Правка маршрута (черновик, автор) */
   canEdit: boolean;
-  /** Передача заместителю (автор, этап не закрыт) */
   canDelegate: boolean;
   isCurrent: boolean;
   isBusy?: boolean;
 }
 
-/** Срок этапа: поле можно очистить и набрать заново, в маршрут уходит только допустимое число */
 const DurationInput = ({
   value,
   label,
@@ -89,10 +85,6 @@ const nameOf = (employeeById: RouteStepProps["employeeById"], id: string | null 
   return person ? shortName(person.fullName) : "сотрудник";
 };
 
-/**
- * Этап маршрута: согласующий — не строка справочника, а человек со статусом на даты этапа.
- * Если его не будет — заместитель по цепочке и одно действие «Передать заместителю».
- */
 const RouteStep = ({
   step,
   index,

@@ -26,10 +26,6 @@ export const ALL_DEPARTMENTS = "all";
 const ALL_TYPES = Object.keys(ABSENCE_META) as AbsenceType[];
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
-/**
- * Календарь команды. Фильтры и период живут в URL (?dept=d-it&from=2026-12-01&scale=month),
- * чтобы ссылку можно было переслать. Сотрудник видит только свой отдел.
- */
 export const useTeamPage = () => {
   const user = useAuthStore((state) => state.user);
   const [params, setParams] = useSearchParams();
@@ -43,7 +39,6 @@ export const useTeamPage = () => {
   const isWide = role !== "employee";
 
   const allDepartments = useMemo(() => departmentsQuery.data ?? [], [departmentsQuery.data]);
-  // Нет доступа к отделу — его просто нет в фильтре
   const departments = useMemo(
     () => (isWide ? allDepartments : allDepartments.filter((d) => d.id === me?.departmentId)),
     [allDepartments, isWide, me],
@@ -88,7 +83,6 @@ export const useTeamPage = () => {
     [setParams],
   );
 
-  // Период может захватить два года (квартал не пересекает год, 2 недели — могут)
   const startYear = Number(period.start.slice(0, 4));
   const endYear = Number(period.end.slice(0, 4));
   const startCalendar = useCalendarYear(startYear);
@@ -121,7 +115,6 @@ export const useTeamPage = () => {
         : employees;
     return timelineGroups(picked, people).map((group) => ({
       ...group,
-      // Покрытие — по всем действующим отсутствиям отдела, независимо от фильтра типов
       coverage: timelineCoverage(columns, group.department, employees, absences),
     }));
   }, [dept, departments, employees, absences, columns, onlyFound, query]);

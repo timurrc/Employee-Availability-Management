@@ -21,11 +21,9 @@ const queryClient = new QueryClient({
   },
 });
 
-// Тема ставится до первого рендера — без вспышки светлой темы
 applyTheme(useUiStore.getState().theme);
 useUiStore.subscribe((state) => applyTheme(state.theme));
 
-/** MSW подключается только при VITE_USE_MOCK=true и не попадает в бандл иначе */
 const enableMocking = async () => {
   if (!ENV.USE_MOCK) return;
   const { worker } = await import("@/mocks/browser");
@@ -41,7 +39,6 @@ enableMocking().then(() => {
             <App />
             <Toaster position="top-right" richColors />
           </BrowserRouter>
-          {/* В production-сборку не попадает */}
           <ReactQueryDevtools initialIsOpen={false} buttonPosition="bottom-right" />
         </QueryClientProvider>
       </ErrorBoundary>

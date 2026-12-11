@@ -8,7 +8,6 @@ interface SelectProps extends ComponentProps<"select"> {
   hint?: string;
 }
 
-/** Нативный select в стиле Input: подпись, подсказка, ошибка. Работает с {...register()} */
 const Select = ({ label, error, hint, id, className, children, ...props }: SelectProps) => {
   const generatedId = useId();
   const selectId = id ?? generatedId;

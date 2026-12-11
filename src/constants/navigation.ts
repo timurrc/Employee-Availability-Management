@@ -25,13 +25,10 @@ export interface NavItem {
   to: string;
   icon: LucideIcon;
   group: NavGroup;
-  /** Кому показывать; не задано — всем авторизованным */
   roles?: Role[];
-  /** Вложенные пути раздела: /documents/:id подсвечивает «Документы» */
   match?: string[];
 }
 
-/** Навигация по рабочим задачам — docs/design/02-journeys.md */
 export const NAV_ITEMS: NavItem[] = [
   { label: "Сегодня", to: ROUTES.HOME, icon: Sun, group: "work" },
   {
@@ -63,7 +60,6 @@ export const NAV_ITEMS: NavItem[] = [
 export const canSee = (item: Pick<NavItem, "roles">, role: Role | undefined) =>
   !item.roles || (role !== undefined && item.roles.includes(role));
 
-/** Раздел, к которому относится путь: /documents/d1 → «Документы» */
 export const findNavItem = (pathname: string) =>
   NAV_ITEMS.find((item) =>
     [item.to, ...(item.match ?? [])].some((pattern) => matchPath({ path: pattern }, pathname)),

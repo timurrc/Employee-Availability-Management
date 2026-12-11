@@ -17,10 +17,6 @@ const dtoOf = (day: ICalendarDay): ISetCalendarDayDto => ({
   note: day.note,
 });
 
-/**
- * Производственный календарь: год в URL (?year=2027). Правка дней и импорт — только админ,
- * остальные видят тот же экран для чтения.
- */
 export const useCalendarPage = () => {
   const user = useAuthStore((state) => state.user);
   const [params, setParams] = useSearchParams();
@@ -56,7 +52,6 @@ export const useCalendarPage = () => {
         },
       });
     } catch {
-      // День остаётся прежним — кэш не меняли до ответа сервера
       toast.error("Не удалось сохранить день — повторите");
     }
   };

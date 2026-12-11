@@ -4,12 +4,10 @@ interface SegmentedControlProps<T extends string> {
   value: T;
   options: { value: T; label: string }[];
   onChange: (value: T) => void;
-  /** Подпись группы для скринридера: «Масштаб» */
   label: string;
   className?: string;
 }
 
-/** Переключатель из 2–4 вариантов: «Мой отдел | Все», «2 нед | Месяц | Квартал» */
 const SegmentedControl = <T extends string>({
   value,
   options,

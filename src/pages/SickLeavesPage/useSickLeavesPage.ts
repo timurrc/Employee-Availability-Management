@@ -23,10 +23,6 @@ import {
   type SickTab,
 } from "@/utils/sickLeave";
 
-/**
- * «Больничные» (HR): вкладка и подразделение — в URL (?tab=open|closed|all&dept=d-it),
- * поиск по ФИО — локально. Продлить/закрыть — диалоги, продление отпуска по ст. 124 — тост с «Отменить».
- */
 export const useSickLeavesPage = () => {
   const [params, setParams] = useSearchParams();
   const availability = useAvailability();
@@ -70,7 +66,6 @@ export const useSickLeavesPage = () => {
 
   const nameOf = (row: ISickRow | null) => (row ? shortName(row.employee.fullName) : "");
 
-  /** Продлить отпуск на недостающие дни больничного; «Отменить» в тосте возвращает как было */
   const extendVacationBy = async (
     sick: IAbsence,
     overlap: Pick<ISickOverlapView, "vacation" | "remaining" | "alreadyExtended" | "extendedEnd">,
@@ -114,9 +109,7 @@ export const useSickLeavesPage = () => {
           : `Больничный продлён, дата выхода неизвестна: ${nameOf(extending)}`,
       );
       setExtending(null);
-    } catch {
-      // Сообщение — в диалоге (extendSick.error)
-    }
+    } catch {}
   };
 
   const confirmClose = async (end: ISODate, extend: CloseOverlap[]) => {
@@ -127,9 +120,7 @@ export const useSickLeavesPage = () => {
       const leave = closing.leave;
       setClosing(null);
       for (const item of extend) await extendVacationBy(leave, item);
-    } catch {
-      // Сообщение — в диалоге (closeSick.error)
-    }
+    } catch {}
   };
 
   const stepsOf = (employeeId: string) =>

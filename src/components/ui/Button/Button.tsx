@@ -3,13 +3,11 @@ import { LoaderCircle } from "lucide-react";
 import { cn } from "@/utils/cn";
 
 const VARIANTS = {
-  /** Одна на экран/модалку — главное действие */
   primary:
     "bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:bg-[var(--color-primary-hover)]",
   secondary:
     "border border-[var(--color-border-strong)] bg-[var(--color-elevated)] text-[var(--color-text)] hover:bg-[var(--color-surface-2)]",
   ghost: "bg-transparent text-[var(--color-text)] hover:bg-[var(--color-surface-2)]",
-  /** Только удаление; «Отклонить» — secondary */
   danger: "bg-[var(--color-danger)] text-[var(--color-bg)] hover:opacity-90",
 } as const;
 
@@ -25,7 +23,6 @@ interface ButtonProps extends ComponentProps<"button"> {
   isLoading?: boolean;
 }
 
-/** Во время загрузки спиннер встаёт на место иконки — ширина кнопки не меняется */
 const Button = ({
   variant = "primary",
   size = "md",

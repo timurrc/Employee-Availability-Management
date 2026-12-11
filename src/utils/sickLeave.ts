@@ -11,11 +11,8 @@ import type { IApprovalStep, IDocument } from "@/types/document.types";
 import type { IDepartment, IEmployee } from "@/types/employee.types";
 import { matchesQuery } from "./text";
 
-/** Насколько вперёд смотреть на отпуска, когда больничный открыт без даты окончания */
 export const SICK_LOOKAHEAD_DAYS = 14;
-/** Больничный можно открыть заранее максимум на столько дней (дальше — скорее ошибка ввода) */
 export const SICK_MAX_FUTURE_DAYS = 3;
-/** «Закрытые за 30 дн.» */
 export const SICK_CLOSED_WINDOW_DAYS = 30;
 
 export type SickTab = "open" | "closed" | "all";
@@ -29,32 +26,21 @@ export const SICK_TABS: { value: SickTab; label: string }[] = [
 export const isSickTab = (value: string | null): value is SickTab =>
   SICK_TABS.some((tab) => tab.value === value);
 
-/** «910123456789» → «9101 2345 6789» */
 export const formatEln = (number: string) => number.replace(/(\d{4})(?=\d)/g, "$1 ");
 
-/** Календарных дней в закрытом периоде включительно */
 export const calendarDays = ({ start, end }: IClosedPeriod) =>
   differenceInCalendarDays(fromISODate(end), fromISODate(start)) + 1;
 
 export interface ISickOverlapView extends ISickVacationOverlap {
-  /** Сколько дней пересечения уже точно есть (для открытого — по сегодня) */
   minDays: number;
-  /** Дней, на которые отпуск уже продлён из-за этого больничного */
   alreadyExtended: number;
-  /** Сколько ещё продлить: daysToMove − alreadyExtended */
   remaining: number;
-  /** Новое окончание отпуска, если продлить на remaining (только для закрытого периода) */
   extendedEnd: ISODate | null;
 }
 
-/** Отпуск продлевается на N дней со дня после окончания; праздники внутри продлевают ещё (ст. 120) */
 export const extendedVacationEnd = (calendar: CalendarIndex, vacation: IAbsence, days: number) =>
   vacationEndFor(calendar, shiftISODate(periodEnd(vacation.period), 1), days);
 
-/**
- * Пересечения больничного с отпусками в виде для HR. Отпуск, уже продлённый из-за этого
- * больничного (IAbsence.extension), продлевается только на недостающие дни.
- */
 const overlapViews = (
   calendar: CalendarIndex,
   sick: IAbsence,
@@ -83,7 +69,6 @@ const overlapViews = (
     };
   });
 
-/** Пересечения, по которым HR ещё не принял решение (отпуск не продлён на все дни) */
 export const unresolvedOverlaps = (
   calendar: CalendarIndex,
   sick: IAbsence,
@@ -96,11 +81,9 @@ export interface ISickRow {
   leave: IAbsence;
   employee: IEmployee;
   department?: IDepartment;
-  /** «6-й день» — для открытых и продлённых, считая день начала */
   dayNumber: number | null;
   overlaps: ISickOverlapView[];
   deputy: IDeputyResolution;
-  /** Некому передать документы — danger в строке */
   noDeputy: boolean;
 }
 
@@ -115,10 +98,6 @@ interface ISickContext {
 
 const isOpenLeave = (leave: IAbsence) => leave.status !== "closed";
 
-/**
- * Строки списка больничных. Сортировка по дизайну: нерешённые пересечения →
- * без замещающего → открытые давнее сверху → закрытые свежие сверху.
- */
 export const sickRows = ({
   calendar,
   employees,
@@ -134,7 +113,6 @@ export const sickRows = ({
       const employee = byId.get(leave.employeeId);
       if (!employee) return [];
       const open = isOpenLeave(leave);
-      // Замещающий — на сегодня, а если больничный ещё не начался — на его первый день
       const date = leave.period.start > today ? leave.period.start : today;
       const deputy = resolveDeputy(leave.employeeId, date, { employees, absences, delegations });
       return [
@@ -158,7 +136,6 @@ export const sickRows = ({
   return rows.sort((a, b) => {
     const diff = rank(a) - rank(b);
     if (diff !== 0) return diff;
-    // Открытые — давние сверху, закрытые — свежие сверху
     return rank(a) < 3
       ? a.leave.period.start.localeCompare(b.leave.period.start)
       : periodEnd(b.leave.period).localeCompare(periodEnd(a.leave.period));
@@ -183,7 +160,6 @@ export const filterSickRows = (rows: ISickRow[], filter: ISickFilter, today: ISO
   });
 };
 
-/** Сколько больничных с нерешёнными пересечениями — для плашки и счётчика */
 export const overlapCount = (rows: ISickRow[]) => rows.filter((r) => r.overlaps.length > 0).length;
 
 export interface IStepOnEmployee {
@@ -192,15 +168,11 @@ export interface IStepOnEmployee {
 }
 
 export interface ISickImpact {
-  /** Согласованные отпуска в периоде; у открытого — начинающиеся в ближайшие 14 дней */
   vacations: IAbsence[];
-  /** Этапы документов, которые ждут сотрудника */
   steps: IStepOnEmployee[];
-  /** Постоянный заместитель; undefined — не назначен */
   deputy?: IEmployee;
 }
 
-/** «Что это задевает» в форме открытия больничного */
 export const sickImpact = (
   {
     employeeId,
@@ -246,10 +218,6 @@ export interface ISickIssue {
   message: string;
 }
 
-/**
- * Проверки формы с данными: начало слишком далеко в будущем и пересечение
- * с другим больничным того же сотрудника (его нужно продлить, а не открывать новый).
- */
 export const sickLeaveIssues = (
   { employeeId, period }: { employeeId: string; period: IPeriod },
   absences: IAbsence[],
@@ -280,10 +248,6 @@ export const sickLeaveIssues = (
   return issues;
 };
 
-/**
- * Пересечения, которые появятся при закрытии больничного датой `end`: на сколько дней
- * ещё продлить каждый отпуск. Для чекбоксов в диалоге «Закрыть».
- */
 export const overlapsOnClose = (
   calendar: CalendarIndex,
   leave: IAbsence,

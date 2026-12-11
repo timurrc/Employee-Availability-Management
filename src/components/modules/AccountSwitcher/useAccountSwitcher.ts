@@ -11,10 +11,6 @@ import { DemoService } from "@/services/demo.service";
 import { useAuthStore } from "@/store/auth.store";
 import { useUiStore } from "@/store/ui.store";
 
-/**
- * Смена демо-роли без перезагрузки. Если текущий раздел новой роли недоступен —
- * уводим на «Сегодня» и объясняем почему.
- */
 export const useAccountSwitcher = () => {
   const user = useAuthStore((state) => state.user);
   const logout = useAuthStore((state) => state.logout);
@@ -26,7 +22,6 @@ export const useAccountSwitcher = () => {
   const queryClient = useQueryClient();
 
   const login = useDemoLogin(({ user: next }) => {
-    // Данные зависят от того, кто смотрит, — сбрасываем кэш прошлой роли
     queryClient.clear();
     const section = findNavItem(pathname);
     if (section && !canSee(section, next.role)) {

@@ -1,37 +1,24 @@
 @import "tailwindcss";
 @import "@fontsource-variable/geist";
 
-/*
-  Дизайн-токены «Доступность» (Tailwind v4). Источник — docs/design/tokens.css.
-  Описание и правила применения — docs/design/03-foundations.md.
-
-  Тема: по умолчанию системная (prefers-color-scheme); явный выбор пользователя —
-  атрибут data-theme="light" | "dark" на <html>. Контраст текстовых пар проверен (AA ≥ 4.5).
-
-  В классах: bg-[var(--color-surface)], text-[var(--color-text-muted)] и т.п.
-*/
-
 @theme static {
-  /* Нейтральная база */
   --color-bg: #ffffff;
-  --color-surface: #f7f7f8; /* фон страницы под карточками, сайдбар */
-  --color-surface-2: #f0f0f2; /* hover строк, выходные в сетке */
-  --color-elevated: #ffffff; /* карточки, поповеры, модалки */
+  --color-surface: #f7f7f8;
+  --color-surface-2: #f0f0f2;
+  --color-elevated: #ffffff;
   --color-border: #e4e4e7;
   --color-border-strong: #d4d4d8;
 
-  --color-text: #18181b; /* 17.7:1 на bg */
-  --color-text-muted: #52525b; /* 7.7:1 */
-  --color-text-subtle: #71717a; /* 4.8:1 — только на bg/elevated, не на surface-2 */
+  --color-text: #18181b;
+  --color-text-muted: #52525b;
+  --color-text-subtle: #71717a;
 
-  /* Единственный акцент — главное действие, активный пункт, фокус, ссылка */
-  --color-primary: #2457d6; /* белый текст 6.2:1 */
+  --color-primary: #2457d6;
   --color-primary-hover: #1d47b3;
-  --color-primary-soft: #eef3fe; /* фон выбранного; текст primary 5.5:1 */
+  --color-primary-soft: #eef3fe;
   --color-on-primary: #ffffff;
   --color-focus: #2457d6;
 
-  /* Семантика статусов: fg — текст/иконка, bg — подложка бейджа */
   --color-success: #15803d;
   --color-success-bg: #ecfdf3;
   --color-warning: #b45309;
@@ -41,7 +28,6 @@
   --color-info: #2457d6;
   --color-info-bg: #eef3fe;
 
-  /* Типы отсутствия (категориальные, отдельно от семантики) */
   --color-abs-vacation: #0e7490;
   --color-abs-vacation-bg: #e0f4f8;
   --color-abs-sick: #be185d;
@@ -55,48 +41,43 @@
   --color-abs-study: #4338ca;
   --color-abs-study-bg: #e9ebfc;
 
-  /* Производственный календарь */
   --color-cal-weekend-bg: #f0f0f2;
   --color-cal-holiday: #b42318;
   --color-cal-holiday-bg: #fdecea;
   --color-cal-today: #2457d6;
 
-  /* Типографика */
   --font-sans: "Geist Variable", "Geist", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  --text-xs: 0.75rem; /* 12 — подписи сетки, мета */
+  --text-xs: 0.75rem;
   --text-xs--line-height: 1rem;
-  --text-sm: 0.8125rem; /* 13 — таблицы, бейджи */
+  --text-sm: 0.8125rem;
   --text-sm--line-height: 1.125rem;
-  --text-base: 0.875rem; /* 14 — основной текст интерфейса */
+  --text-base: 0.875rem;
   --text-base--line-height: 1.25rem;
-  --text-md: 1rem; /* 16 — заголовки карточек, ключевые значения */
+  --text-md: 1rem;
   --text-md--line-height: 1.5rem;
-  --text-lg: 1.25rem; /* 20 — заголовок страницы на мобильном, крупные числа */
+  --text-lg: 1.25rem;
   --text-lg--line-height: 1.75rem;
-  --text-xl: 1.5rem; /* 24 — заголовок страницы */
+  --text-xl: 1.5rem;
   --text-xl--line-height: 2rem;
 
-  /* Формы и тени */
-  --radius-sm: 4px; /* бейджи, ячейки сетки */
-  --radius-md: 8px; /* кнопки, поля, строки-карточки */
-  --radius-lg: 12px; /* карточки, модалки */
-  --radius-full: 9999px; /* аватар, точки статуса, счётчики */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
 
   --shadow-pop: 0 4px 16px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.06);
   --shadow-modal: 0 16px 48px rgb(0 0 0 / 0.16);
-  --color-overlay: rgb(0 0 0 / 0.32); /* подложка под шитом и модалкой */
+  --color-overlay: rgb(0 0 0 / 0.32);
 
-  /* Размеры каркаса */
   --sidebar-w: 240px;
   --sidebar-w-collapsed: 64px;
   --topbar-h: 56px;
-  --grid-row-h: 36px; /* строка таймлайна команды */
-  --grid-col-w: 32px; /* колонка-день таймлайна */
+  --grid-row-h: 36px;
+  --grid-col-w: 32px;
 }
 
-/* Тёмная тема: системная, если пользователь не выбрал светлую явно */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --color-bg: #111113;
@@ -108,7 +89,7 @@
     --color-text: #f4f4f5;
     --color-text-muted: #a1a1aa;
     --color-text-subtle: #8e8e98;
-    --color-primary: #7aa2ff; /* тёмный текст 7.6:1 */
+    --color-primary: #7aa2ff;
     --color-primary-hover: #9bb9ff;
     --color-primary-soft: #1c2540;
     --color-on-primary: #0b0b0d;
@@ -143,7 +124,6 @@
   }
 }
 
-/* Явный выбор тёмной темы — те же значения, что выше */
 :root[data-theme="dark"] {
   --color-bg: #111113;
   --color-surface: #0b0b0d;
@@ -202,7 +182,7 @@
     @apply bg-[var(--color-surface)] font-sans text-[var(--color-text)] antialiased;
     font-size: var(--text-base);
     line-height: var(--text-base--line-height);
-    font-feature-settings: "tnum" 1; /* даты и числа не «прыгают» в колонках */
+    font-feature-settings: "tnum" 1;
   }
   :focus-visible {
     outline: 2px solid var(--color-focus);
@@ -218,7 +198,6 @@
   }
 }
 
-/* Штриховка «запланировано, не согласовано» — поверх подложки типа отсутствия */
 @utility pattern-pending {
   background-image: repeating-linear-gradient(
     -45deg,
@@ -227,7 +206,6 @@
   );
 }
 
-/* Открытый больничный: полоса растворяется к концу — дата выхода неизвестна */
 @utility fade-out-end {
   mask-image: linear-gradient(to right, #000 60%, transparent);
 }

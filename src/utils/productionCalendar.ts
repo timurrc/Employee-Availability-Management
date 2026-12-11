@@ -13,7 +13,6 @@ import type { calendarSourceSchema } from "@/schemas/calendar.schema";
 import type { ICalendarDay, ICalendarYear } from "@/types/calendar.types";
 import type { ISODate } from "@/types/common.types";
 
-/** Норма часов для 40-, 36- и 24-часовой недели (часов в день при пятидневке) */
 export const WEEK_HOURS = [40, 36, 24] as const;
 export type WeekHours = (typeof WEEK_HOURS)[number];
 const hoursPerDay = (week: WeekHours) => week / 5;
@@ -32,7 +31,6 @@ export const PERIOD_TABS: { value: PeriodTab; label: string }[] = [
   { value: "4", label: "IV кв" },
 ];
 
-/** Часы с одним знаком после запятой, без «,0»: 1970 ч, 1772,4 ч */
 export const formatHours = (hours: number) =>
   `${(Math.round(hours * 10) / 10).toLocaleString("ru-RU")} ч`;
 
@@ -40,9 +38,7 @@ export interface IYearSummary {
   workingDays: number;
   daysOff: number;
   hours: Record<WeekHours, number>;
-  /** По постановлению; undefined — контрольной суммы в источнике нет */
   expected?: number;
-  /** Число рабочих дней не сходится с постановлением */
   mismatch: boolean;
 }
 
@@ -83,7 +79,6 @@ const normRow = (label: string, norm: (perDay: number) => ReturnType<typeof year
 
 const QUARTER_NAMES = ["I квартал", "II квартал", "III квартал", "IV квартал"];
 
-/** Таблица под сводкой: «Год» — по кварталам, квартал — по его месяцам */
 export const normRows = (calendar: CalendarIndex, year: number, tab: PeriodTab): INormRow[] =>
   tab === "year"
     ? QUARTER_NAMES.map((label, i) =>
@@ -96,7 +91,6 @@ export const normRows = (calendar: CalendarIndex, year: number, tab: PeriodTab):
         );
       });
 
-/** Сетка месяца по неделям с пн; null — пустые клетки до 1-го и после последнего числа */
 export const monthWeeks = (year: ICalendarYear, month: number): (ICalendarDay | null)[][] => {
   const first = new Date(year.year, month - 1, 1);
   const lead = (first.getDay() + 6) % 7;
@@ -116,7 +110,6 @@ const KIND_LABEL: Record<ICalendarDay["kind"], string> = {
   holiday: "праздник",
 };
 
-/** Подпись дня для скринридера и тултипа: «23 февраля 2027, праздник — День защитника Отечества» */
 export const dayLabel = (day: ICalendarDay) => {
   const parts = [format(fromISODate(day.date), "d MMMM yyyy, EEEE", { locale: ru })];
   let kind = KIND_LABEL[day.kind];
@@ -126,7 +119,6 @@ export const dayLabel = (day: ICalendarDay) => {
   return `${parts.join(", ")}${day.note ? ` — ${day.note}` : ""}`;
 };
 
-/** Ошибка импорта человеческим языком: «holidays[3]: Такой даты не существует» */
 export const importErrorText = (error: z.ZodError<z.input<typeof calendarSourceSchema>>) => {
   const issue = error.issues[0];
   if (!issue) return "Файл не похож на календарь";
@@ -140,6 +132,5 @@ export const importErrorText = (error: z.ZodError<z.input<typeof calendarSourceS
     : issue.message;
 };
 
-/** Начальный фокус в сетке года: сегодня, если в этом году, иначе 1 января */
 export const initialFocusDate = (year: number, today: ISODate) =>
   today.startsWith(`${year}-`) ? today : `${year}-01-01`;

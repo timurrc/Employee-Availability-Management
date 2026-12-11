@@ -30,7 +30,6 @@ import type { IAuthResponse, ILoginDto } from "@/types/auth.types";
 import { todayISO } from "@/utils/date";
 import { db } from "./db";
 
-/** Полный URL эндпоинта — тот же, что собирает axios из baseURL */
 const url = (path: string) => `${ENV.API_URL}${path}`;
 
 const notFound = (message = "Не найдено") => HttpResponse.json({ message }, { status: 404 });
@@ -38,7 +37,6 @@ const notFound = (message = "Не найдено") => HttpResponse.json({ messag
 const unprocessable = (message: string, errors?: Record<string, string[]>) =>
   HttpResponse.json({ message, errors }, { status: 422 });
 
-/** Допустимые переходы статуса заявки. approved → pending — «Отменить» в тосте после согласования */
 const TRANSITIONS: Record<string, IAbsenceStatusDto["status"][]> = {
   draft: ["pending", "cancelled"],
   pending: ["approved", "rejected", "cancelled"],
@@ -46,7 +44,6 @@ const TRANSITIONS: Record<string, IAbsenceStatusDto["status"][]> = {
   rejected: ["pending"],
 };
 
-/** Проверка периода заявки, как на сервере: порядок дат и пересечение со своими отсутствиями */
 const periodError = (employeeId: string, period: { start: string; end: string }, id?: string) => {
   if (period.end < period.start) return "Дата окончания раньше даты начала";
   const clash = db
@@ -95,14 +92,9 @@ const saveDocument = (updated: IDocument) =>
 
 const isClosedStep = (status: string) => status === "approved" || status === "rejected";
 
-/** Периоды пересекаются, если начало одного не позже конца другого (end = null — бессрочно) */
 const overlaps = (start: string, end: string | null, from: string | null, to: string | null) =>
   (!to || start <= to) && (!from || end === null || end >= from);
 
-/**
- * Мок-API. Одни и те же хендлеры работают в браузере (VITE_USE_MOCK=true)
- * и в Vitest (src/mocks/server.ts). Новый эндпоинт в services → хендлер здесь.
- */
 export const handlers = [
   http.post(url("/auth/login"), async ({ request }) => {
     await delay();
@@ -213,7 +205,6 @@ export const handlers = [
     return new HttpResponse(null, { status: 204 });
   }),
 
-  // Больничный регистрирует HR — без согласования
   http.post(url("/sick-leaves"), async ({ request }) => {
     await delay();
     const dto = (await request.json()) as IOpenSickLeaveDto;
@@ -254,7 +245,6 @@ export const handlers = [
     return HttpResponse.json(absence, { status: 201 });
   }),
 
-  // Продление: новая ожидаемая дата (или «неизвестна») и, если выдан, новый ЭЛН
   http.patch(url("/sick-leaves/:id/extend"), async ({ params, request }) => {
     await delay();
     const dto = (await request.json()) as IExtendSickLeaveDto;
@@ -270,7 +260,6 @@ export const handlers = [
 
     const history = [...(current.elnHistory ?? [])];
     if (dto.elnNumber && dto.elnNumber !== current.elnNumber) {
-      // Новый лист начинается на следующий день после прежней даты (или сегодня, если её не было)
       const start = current.period.end ? shiftISODate(current.period.end, 1) : todayISO();
       const last = history.at(-1);
       if (last) history[history.length - 1] = { ...last, end: last.end ?? shiftISODate(start, -1) };
@@ -311,7 +300,6 @@ export const handlers = [
     return HttpResponse.json(updated);
   }),
 
-  // Продлить отпуск на дни больничного (ст. 124) или вернуть прежнюю дату (sickLeaveId: null)
   http.patch(url("/absences/:id/extend"), async ({ params, request }) => {
     await delay();
     const dto = (await request.json()) as IExtendVacationDto;
@@ -336,7 +324,6 @@ export const handlers = [
     return HttpResponse.json(updated);
   }),
 
-  // ?from=YYYY-MM-DD&to=YYYY-MM-DD&employeeId=e01 — все параметры необязательны
   http.get(url("/absences"), async ({ request }) => {
     await delay();
     const params = new URL(request.url).searchParams;
@@ -376,7 +363,6 @@ export const handlers = [
     return HttpResponse.json(absence, { status: 201 });
   }),
 
-  // Изменить можно только черновик (или отправить его — status: "pending")
   http.patch(url("/absences/:id"), async ({ params, request }) => {
     await delay();
     const dto = (await request.json()) as IUpdateAbsenceDto;
@@ -441,7 +427,6 @@ export const handlers = [
       : notFound(`Производственный календарь на ${String(params.year)} год не загружен`);
   }),
 
-  // Правка дня администратором: возвращает пересобранный год
   http.put(url("/calendar/:year/days/:date"), async ({ params, request }) => {
     await delay();
     const dto = (await request.json()) as ISetCalendarDayDto;
@@ -457,7 +442,6 @@ export const handlers = [
     return HttpResponse.json(buildCalendarYear(updated));
   }),
 
-  // Импорт года целиком (новый или замена)
   http.put(url("/calendar/:year"), async ({ params, request }) => {
     await delay();
     const parsed = calendarSourceSchema.safeParse(await request.json());
@@ -502,7 +486,6 @@ export const handlers = [
     return HttpResponse.json(document, { status: 201 });
   }),
 
-  // Маршрут меняется только у черновика
   http.put(url("/documents/:id/route"), async ({ params, request }) => {
     await delay();
     const dto = (await request.json()) as IRouteDto;
@@ -543,7 +526,6 @@ export const handlers = [
     return HttpResponse.json(updated);
   }),
 
-  // Передать заместителю / вернуть / «Оставить и ждать выхода»
   http.patch(url("/documents/:id/steps/:stepId"), async ({ params, request }) => {
     await delay();
     const dto = (await request.json()) as IStepPatchDto;
@@ -562,7 +544,6 @@ export const handlers = [
           ? {
               ...s,
               delegatedToId: delegated ? (dto.delegatedToId ?? undefined) : s.delegatedToId,
-              // Передали заместителю — ждать уже некого
               waitForReturn:
                 delegated && dto.delegatedToId ? false : (dto.waitForReturn ?? s.waitForReturn),
             }

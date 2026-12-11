@@ -3,13 +3,10 @@ import { cn } from "@/utils/cn";
 
 interface CardProps extends Omit<ComponentProps<"section">, "title"> {
   title?: ReactNode;
-  /** Справа от заголовка: переключатель, счётчик, ссылка */
   aside?: ReactNode;
-  /** Без внутренних отступов у тела — для списков во всю ширину */
   flush?: boolean;
 }
 
-/** Карточка-секция: заголовок 16/600 + тело с отступом 16 */
 const Card = ({ title, aside, flush = false, className, children, ...props }: CardProps) => {
   return (
     <section

@@ -41,7 +41,6 @@ const LoginPage = () => {
                   <Skeleton className="size-10 shrink-0 rounded-full" />
                 )}
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  {/* Имя кнопки — из видимого текста (WCAG 2.5.3): «Руководитель: ФИО · должность» */}
                   <span className="sr-only">{label}: </span>
                   {name ? (
                     <span className="truncate font-medium">

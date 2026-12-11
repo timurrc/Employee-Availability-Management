@@ -21,10 +21,6 @@ const KINDS: { value: DayKind; label: string }[] = [
   { value: "workday", label: "Рабочий" },
 ];
 
-/**
- * Правка дня (админ): тип, «сокращённый» (только у рабочего), примечание.
- * Перенос не выбирается вручную — он следует из типа: выходной в будни, рабочий в сб/вс.
- */
 const DayEditDialog = ({ day, isPending, onApply, onClose }: DayEditDialogProps) => {
   const [kind, setKind] = useState<DayKind>(day.kind);
   const [isShortened, setShortened] = useState(day.isShortened);

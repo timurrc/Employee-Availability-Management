@@ -1,11 +1,5 @@
 import type { ICalendarYearSource } from "@/types/calendar.types";
 
-/**
- * Производственный календарь РФ, пятидневка.
- * Праздники — ст. 112 ТК РФ; переносы — постановления Правительства о переносе выходных.
- * Праздник, совпавший с выходным (кроме январских), переносится на следующий рабочий день.
- * Проверка: в 2026 и 2027 по 247 рабочих дней (тест в core/calendar.test.ts).
- */
 export const PRODUCTION_CALENDAR_SOURCES: ICalendarYearSource[] = [
   {
     year: 2026,

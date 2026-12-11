@@ -1,7 +1,6 @@
 import { isValid, parseISO } from "date-fns";
 import { z } from "zod";
 
-/** Существующая дата: «2027-02-30» не пройдёт */
 const realDate = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/, "Дата не в формате YYYY-MM-DD")
@@ -14,7 +13,6 @@ const realDate = z
 
 const noted = z.object({ date: realDate, note: z.string() });
 
-/** Формат файла импорта — ICalendarYearSource */
 export const calendarSourceSchema = z
   .object({
     year: z.number({ error: "Нет поля year" }).int().min(2000).max(2100),

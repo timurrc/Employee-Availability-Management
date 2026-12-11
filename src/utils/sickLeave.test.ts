@@ -125,7 +125,7 @@ describe("sickRows / filterSickRows", () => {
     expect(ids("closed")).toEqual(["closed"]);
     expect(ids("all")).toHaveLength(6);
     expect(ids("all", "олег")).toEqual(["closed", "ancient"]);
-    expect(ids("all", "петр")).toHaveLength(4); // «Пётр» и «Петров»: ё = е
+    expect(ids("all", "петр")).toHaveLength(4);
     expect(ids("open", "", "d1")).toEqual(["overlap", "old", "future"]);
   });
 });

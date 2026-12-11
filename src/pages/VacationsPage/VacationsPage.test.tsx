@@ -14,7 +14,6 @@ import VacationsPage from "./VacationsPage";
 const loginAs = (id: string, role: Role) =>
   useAuthStore.getState().setAuth(MOCK_TOKEN, { id, name: "Демо", position: "—", role });
 
-/** ДД.ММ.ГГГГ через N дней от сегодня — моки тоже считаются от сегодня */
 const inputDate = (days: number) => format(addDays(new Date(), days), "dd.MM.yyyy");
 const isoDate = (days: number) => format(addDays(new Date(), days), "yyyy-MM-dd");
 

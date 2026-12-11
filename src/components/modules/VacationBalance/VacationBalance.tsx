@@ -9,12 +9,10 @@ import { formatBalance, type IVacationSummary } from "@/utils/vacation";
 interface VacationBalanceProps {
   summary: IVacationSummary;
   today: ISODate;
-  /** Карточка сотрудника: только «Доступно» и «использовано из 28» */
   compact?: boolean;
   className?: string;
 }
 
-/** Баланс ежегодного отпуска — один и тот же блок на «Отпусках» и в карточке сотрудника */
 const VacationBalance = ({ summary, today, compact = false, className }: VacationBalanceProps) => {
   const isOver = summary.available < 0;
   const value = (

@@ -33,7 +33,6 @@ export const useHomePage = () => {
 
   const today = todayISO();
   const day = getDay(calendar, today);
-  // В нерабочий день показываем, кого не будет в ближайший рабочий
   const date = day.kind === "workday" ? today : nextWorkingDay(calendar, today);
 
   const me = user ? employeeById(user.id) : undefined;
@@ -107,7 +106,6 @@ export const useHomePage = () => {
 
   const absentEmployee = next ? employeeById(next.employeeId) : undefined;
 
-  /** «Передать заместителю» прямо из «Ждут вашего действия», с «Отменить» в тосте */
   const delegate = async (action: IPendingAction) => {
     if (!action.delegate) return;
     const { documentId, stepId, toId } = action.delegate;

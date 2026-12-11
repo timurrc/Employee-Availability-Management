@@ -16,10 +16,6 @@ interface TopbarProps {
   onOpenMenu: () => void;
 }
 
-/**
- * Верхняя панель: поиск сотрудника и тема. На мобильном — бургер, название раздела
- * и поиск по иконке. Заголовок страницы — в контенте, не здесь.
- */
 const Topbar = ({ onOpenMenu }: TopbarProps) => {
   const theme = useUiStore((state) => state.theme);
   const setTheme = useUiStore((state) => state.setTheme);

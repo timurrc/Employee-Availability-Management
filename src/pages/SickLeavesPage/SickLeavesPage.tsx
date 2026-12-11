@@ -28,7 +28,6 @@ const LoadingState = () => (
   </div>
 );
 
-/** Больничные (HR) — docs/design/screens/04-sick-leaves.md */
 const SickLeavesPage = () => {
   const page = useSickLeavesPage();
   const { today } = page;

@@ -1,6 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// Доступ по ролям и прямые ссылки. Работает на моках: VITE_USE_MOCK=true в .env
 const loginAs = async (page: Page, account: RegExp) => {
   await page.goto("/login");
   await page.getByRole("button", { name: account }).click();

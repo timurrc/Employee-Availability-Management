@@ -33,10 +33,6 @@ const MODES: { value: PeriodMode; label: string }[] = [
 const BLOCK =
   "flex flex-col gap-2 rounded-[var(--radius-md)] border border-[var(--color-border)] p-3";
 
-/**
- * Шит «Новая заявка на отпуск» — docs/design/screens/03-vacations.md.
- * Блоки расчёта, конфликтов и заместителя появляются, когда выбран период.
- */
 const VacationForm = ({ init, onClose }: VacationFormProps) => {
   const f = useVacationForm(init, onClose);
   const { form, period, calc, issues, today } = f;

@@ -13,15 +13,12 @@ import type { Tone } from "./tones";
 
 export interface IAbsenceMeta {
   label: string;
-  /** Как читать «в каком состоянии»: «В отпуске до 9 дек.» */
   stateLabel: string;
   icon: LucideIcon;
-  /** Короткий код в ячейке таймлайна */
   code: string;
   tone: Tone;
 }
 
-/** Единое кодирование отсутствий — docs/design/03-foundations.md */
 export const ABSENCE_META: Record<AbsenceType, IAbsenceMeta> = {
   vacation: {
     label: "Отпуск",
@@ -79,5 +76,4 @@ export const APPROVAL_STATUS_META: Record<ApprovalStatus, { label: string; tone:
   rejected: { label: "Отклонено", tone: "danger" },
 };
 
-/** Отсутствие начнётся скоро — предупреждаем за столько календарных дней */
 export const SOON_DAYS = 3;

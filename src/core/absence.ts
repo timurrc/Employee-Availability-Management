@@ -5,14 +5,10 @@ import type { IClosedPeriod, ISODate } from "@/types/common.types";
 import { type CalendarIndex, eachISODate, fromISODate, getDay, shiftISODate } from "./calendar";
 import { isClosedPeriod, overlapPeriod, periodEnd, periodsOverlap } from "./period";
 
-/** Ежегодный основной оплачиваемый отпуск, ст. 115 ТК РФ */
 export const ANNUAL_VACATION_DAYS = 28;
-/** Хотя бы одна часть отпуска — не меньше 14 дней, ст. 125 ТК РФ */
 export const MIN_VACATION_PART = 14;
 
-/** Отсутствие, которое действительно происходит (согласовано или зарегистрировано HR) */
 const ACTIVE_STATUSES: AbsenceStatus[] = ["approved", "open", "extended", "closed"];
-/** Плюс заявки на согласовании — с ними нельзя пересекаться и их нужно учитывать в балансе */
 const PLANNED_STATUSES: AbsenceStatus[] = [...ACTIVE_STATUSES, "pending"];
 
 export const isActiveAbsence = (absence: IAbsence): boolean =>
@@ -23,16 +19,10 @@ export const isPlannedAbsence = (absence: IAbsence): boolean =>
 
 export interface IVacationDuration {
   calendarDays: number;
-  /** Нерабочие праздничные дни внутри периода — в отпуск не входят (ст. 120) */
   holidays: ICalendarDay[];
-  /** Дни, которые списываются с баланса */
   chargeableDays: number;
 }
 
-/**
- * Длительность отпуска в календарных днях. Выходные входят, праздники по ст. 112 — нет.
- * Перенесённые выходные (например, 31.12.2026) праздниками не считаются и входят.
- */
 export const vacationDuration = (
   calendar: CalendarIndex,
   period: IClosedPeriod,
@@ -46,7 +36,6 @@ export const vacationDuration = (
   };
 };
 
-/** Дата окончания отпуска на N дней: праздники внутри продлевают его (ст. 120) */
 export const vacationEndFor = (calendar: CalendarIndex, start: ISODate, days: number): ISODate => {
   if (days < 1) throw new Error("Отпуск — минимум 1 день");
   let date = shiftISODate(start, -1);
@@ -60,11 +49,6 @@ export const vacationEndFor = (calendar: CalendarIndex, start: ISODate, days: nu
 
 const round2 = (value: number) => Math.round(value * 100) / 100;
 
-/**
- * Начисленный отпуск: 28/12 ≈ 2,33 дня за каждый отработанный месяц.
- * Остаток меньше половины месяца отбрасывается, половина и больше — до полного месяца
- * (п. 35 Правил об очередных и дополнительных отпусках).
- */
 export const accruedVacationDays = (
   workStart: ISODate,
   onDate: ISODate,
@@ -82,7 +66,6 @@ export const accruedVacationDays = (
 const isCountedVacation = (absence: IAbsence) =>
   absence.type === "vacation" && (absence.status === "approved" || absence.status === "pending");
 
-/** Списанные дни ежегодного отпуска: согласованные и на согласовании */
 export const usedVacationDays = (
   calendar: CalendarIndex,
   absences: IAbsence[],
@@ -126,21 +109,15 @@ export interface IVacationIssue {
   code: VacationIssueCode;
   level: "error" | "warning";
   message: string;
-  /** Пересекающееся отсутствие — для кода overlap */
   absenceId?: string;
 }
 
 export interface IVacationValidation {
   duration: IVacationDuration | null;
   issues: IVacationIssue[];
-  /** Можно отправлять: нет ошибок (предупреждения не мешают) */
   isValid: boolean;
 }
 
-/**
- * Проверка заявки на ежегодный отпуск. Ошибки блокируют отправку,
- * предупреждения — только показываются (часть ≥ 14 дней, нехватка баланса).
- */
 export const validateVacationRequest = (
   calendar: CalendarIndex,
   request: { id?: string; employeeId: string; period: IClosedPeriod },
@@ -220,18 +197,11 @@ export const validateVacationRequest = (
 
 export interface ISickVacationOverlap {
   vacation: IAbsence;
-  /** Общий отрезок больничного и отпуска */
   overlap: IClosedPeriod;
-  /** Дней отпуска, которые нужно продлить или перенести (без праздников) */
   daysToMove: number;
-  /** Больничный ещё открыт — число дней может вырасти */
   isOpen: boolean;
 }
 
-/**
- * Больничный во время отпуска продлевает или переносит отпуск (ст. 124 ТК РФ) —
- * подсказка для HR: какие отпуска затронуты и на сколько дней.
- */
 export const sickLeaveVacationOverlaps = (
   calendar: CalendarIndex,
   sick: IAbsence,

@@ -18,15 +18,10 @@ interface CloseSickDialogProps {
   today: ISODate;
   isPending: boolean;
   error?: string;
-  /** Дата окончания и отпуска, которые продлить сразу (ст. 124) */
   onConfirm: (end: ISODate, extend: CloseOverlap[]) => void;
   onClose: () => void;
 }
 
-/**
- * Закрытие больничного — с последствиями: итог в календарных днях и предложение
- * продлить пересёкшийся отпуск (чекбокс включён по умолчанию).
- */
 const CloseSickDialog = ({
   leave,
   name,
@@ -40,7 +35,6 @@ const CloseSickDialog = ({
 }: CloseSickDialogProps) => {
   const initial = leave.period.start > today ? leave.period.start : today;
   const [end, setEnd] = useState(initial);
-  /** id отпусков, которые НЕ продлевать (по умолчанию продлеваем все) */
   const [skipped, setSkipped] = useState<string[]>([]);
 
   const isValid = /^\d{4}-\d{2}-\d{2}$/.test(end) && end >= leave.period.start;

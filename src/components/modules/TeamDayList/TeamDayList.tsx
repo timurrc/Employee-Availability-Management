@@ -18,7 +18,6 @@ interface TeamDayListProps {
   today: ISODate;
 }
 
-/** Мобильный режим календаря: дни периода, под каждым — кто отсутствует */
 const TeamDayList = ({ columns, employees, absences, today }: TeamDayListProps) => {
   const days = columns
     .map(({ day }) => ({

@@ -4,9 +4,7 @@ import { coverageZone } from "@/utils/coverage";
 interface CoverageMeterProps {
   available: number;
   total: number;
-  /** Порог, % */
   threshold: number;
-  /** Подпись для скринридера: «Покрытие ИТ-отдела» */
   label: string;
   className?: string;
 }
@@ -21,7 +19,6 @@ const ZONE = {
   },
 } as const;
 
-/** Полоса 6 px: заполнение — доля доступных, риска — порог. «4 из 6 · 67%» */
 const CoverageMeter = ({ available, total, threshold, label, className }: CoverageMeterProps) => {
   const percent = total === 0 ? 100 : Math.round((available / total) * 100);
   const zone = coverageZone(percent, threshold);

@@ -24,7 +24,6 @@ export const useDocument = (id: string | undefined) =>
     enabled: Boolean(id),
   });
 
-/** Ответ — документ целиком: кладём в кэш карточки и обновляем список */
 const usePutDocument = () => {
   const queryClient = useQueryClient();
   return (document: IDocument) => {

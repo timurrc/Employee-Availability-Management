@@ -24,7 +24,6 @@ export interface IDayRange {
   days: ICalendarDay[];
 }
 
-/** Склеивает идущие подряд дни в диапазоны: 4, 5, 9 нояб. → [4–5], [9] */
 export const groupConsecutiveDays = (days: ICalendarDay[]): IDayRange[] =>
   days.reduce<IDayRange[]>((ranges, day) => {
     const last = ranges.at(-1);
@@ -37,38 +36,20 @@ export const groupConsecutiveDays = (days: ICalendarDay[]): IDayRange[] =>
     return ranges;
   }, []);
 
-/**
- * none — согласующий на месте весь срок;
- * delegated — согласующий отсутствует, этап ведёт заместитель;
- * absent_in_window — на старте на месте, но уйдёт до окончания срока;
- * no_deputy — отсутствует и замещать некому (или цикл замещений);
- * waiting — отсутствует, но инициатор решил ждать его выхода («Оставить»).
- */
 export type DeadlineRisk = "none" | "delegated" | "absent_in_window" | "no_deputy" | "waiting";
 
 export interface IStepDeadline {
   start: ISODate;
   due: ISODate;
   durationDays: number;
-  /** Праздники и перенесённые выходные внутри срока — объяснение «+N дней» */
   extraDaysOff: IDayRange[];
   approverId: string;
-  /** Кто фактически согласует на дату старта */
   resolution: IDeputyResolution;
   risk: DeadlineRisk;
-  /** Отсутствие согласующего, из-за которого есть риск */
   absence: IAbsence | null;
-  /**
-   * Для no_deputy: срок, если ждать возвращения согласующего (день выхода — первый день
-   * срока). null — дата выхода неизвестна (открытый больничный) или риска нет.
-   */
   dueIfWaiting: ISODate | null;
 }
 
-/**
- * Срок этапа согласования в рабочих днях по производственному календарю.
- * День старта не считается: этап на 3 дня, начатый в пятницу, — до среды.
- */
 export const stepDeadline = (
   calendar: CalendarIndex,
   step: { approverId: string; durationDays: number; start: ISODate; waitForReturn?: boolean },
@@ -76,7 +57,6 @@ export const stepDeadline = (
 ): IStepDeadline => {
   const { approverId, durationDays, start } = step;
 
-  // «Оставить»: этап остаётся на отсутствующем, срок идёт от дня его выхода
   const awayAtStart = step.waitForReturn ? absenceOn(context.absences, approverId, start) : null;
   if (awayAtStart) {
     const returns = availableFrom(calendar, approverId, start, context.absences);
@@ -144,11 +124,6 @@ export interface IRouteStepDeadline extends IStepDeadline {
   stepId: string;
 }
 
-/**
- * Сроки всех этапов маршрута: каждый следующий этап стартует с даты решения
- * предыдущего, а если решения ещё нет — с его планового срока (или срока
- * «после возвращения», если замещать некому).
- */
 export const routeDeadlines = (
   calendar: CalendarIndex,
   document: IDocument,

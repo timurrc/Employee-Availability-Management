@@ -11,11 +11,6 @@ import type { ICalendarYearSource } from "@/types/calendar.types";
 import type { IDocument } from "@/types/document.types";
 import type { IDepartment, IEmployee } from "@/types/employee.types";
 
-/**
- * In-memory «база» мок-API. Изменения сохраняются в localStorage, чтобы демо
- * переживало перезагрузку. Знают о ней только хендлеры MSW — сервисы и UI нет.
- * Поменял форму данных — подними версию в ключе, старый снимок будет проигнорирован.
- */
 const STORAGE_KEY = "eam:db:v4";
 
 export interface IDb {
@@ -51,23 +46,17 @@ let state = load();
 export const db = {
   get: (): IDb => state,
 
-  /** Изменение через функцию + сохранение снимка */
   update: (recipe: (draft: IDb) => void) => {
     recipe(state);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      // приватный режим или переполнение — работаем только в памяти
-    }
+    } catch {}
   },
 
-  /** Вернуть исходные данные (кнопка «Сбросить демо», тесты) */
   reset: () => {
     state = seed();
     try {
       localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // нет доступа к хранилищу — достаточно сброса в памяти
-    }
+    } catch {}
   },
 };

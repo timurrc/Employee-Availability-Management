@@ -3,10 +3,6 @@ import { buildCalendarYear, indexCalendar } from "@/core/calendar";
 import type { IAbsence, IDelegation } from "@/types/absence.types";
 import type { IEmployee } from "@/types/employee.types";
 
-/**
- * Фикстуры для unit-тестов `src/core`: фиксированные даты и минимальные сущности,
- * не зависят от моков «от сегодня».
- */
 export const CALENDAR = indexCalendar(PRODUCTION_CALENDAR_SOURCES.map(buildCalendarYear));
 
 export const makeEmployee = (id: string, extra: Partial<IEmployee> = {}): IEmployee => ({

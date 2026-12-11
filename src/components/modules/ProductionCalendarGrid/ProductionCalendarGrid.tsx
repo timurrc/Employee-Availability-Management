@@ -16,7 +16,6 @@ interface ProductionCalendarGridProps {
   year: ICalendarYear;
   calendar: CalendarIndex;
   today: ISODate;
-  /** Клик/Enter по дню. Админ — правка, остальные — без действия (тултип) */
   onDayClick?: (day: ICalendarDay) => void;
 }
 
@@ -36,10 +35,6 @@ const dayClass = (day: ICalendarDay) =>
       ? "bg-[var(--color-cal-weekend-bg)] text-[var(--color-text-muted)]"
       : "text-[var(--color-text)]";
 
-/**
- * Год из 12 месяцев. Одна точка табуляции на весь год (roving tabindex): стрелки — по дням,
- * Enter/пробел — действие. Раскраска — docs/design/03-foundations.md.
- */
 const ProductionCalendarGrid = ({
   year,
   calendar,
@@ -47,7 +42,6 @@ const ProductionCalendarGrid = ({
   onDayClick,
 }: ProductionCalendarGridProps) => {
   const [focused, setFocused] = useState(() => initialFocusDate(year.year, today));
-  // Сменили год — фокус в новом году
   const active = focused.startsWith(`${year.year}-`) ? focused : initialFocusDate(year.year, today);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -122,7 +116,6 @@ const ProductionCalendarGrid = ({
                             )}
                           >
                             {Number(day.date.slice(8))}
-                            {/* Пометка — псевдоэлементом: в aria-label уже есть «сокращённый» (WCAG 2.5.3) */}
                             {day.isShortened && (
                               <span
                                 className="absolute top-0 right-0.5 text-[10px] leading-none text-[var(--color-warning)] before:content-['−1']"

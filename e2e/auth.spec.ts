@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-// Работает на моках: VITE_USE_MOCK=true в .env
 test("гость попадает на вход, после выбора роли возвращается на нужный раздел", async ({
   page,
 }) => {

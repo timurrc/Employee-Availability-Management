@@ -35,15 +35,14 @@ describe("vacationSummary", () => {
 
   it("начислено за рабочий год + остаток; использовано и запланировано раздельно", () => {
     const absences = [
-      makeAbsence("past", "e1", "2026-07-06", "2026-07-19"), // 14 дн., уже прошёл
-      makeAbsence("future", "e1", "2026-12-14", "2026-12-18"), // 5 дн., согласован
-      makeAbsence("pending", "e1", "2027-02-15", "2027-03-01", { status: "pending" }), // 14 (23 февр.)
+      makeAbsence("past", "e1", "2026-07-06", "2026-07-19"),
+      makeAbsence("future", "e1", "2026-12-14", "2026-12-18"),
+      makeAbsence("pending", "e1", "2027-02-15", "2027-03-01", { status: "pending" }),
       makeAbsence("rejected", "e1", "2026-08-03", "2026-08-09", { status: "rejected" }),
-      makeAbsence("old", "e1", "2025-08-04", "2025-08-17"), // прошлый рабочий год
+      makeAbsence("old", "e1", "2025-08-04", "2025-08-17"),
       makeAbsence("unpaid", "e1", "2026-10-01", "2026-10-02", { type: "unpaid" }),
     ];
     const summary = vacationSummary(CALENDAR, employee, absences, TODAY);
-    // 13.03 → 25.11: 8 полных месяцев + 13 дней (< 15) → 8 × 2,33 = 18,67
     expect(summary).toMatchObject({
       accrued: 23.67,
       carryover: 5,
@@ -144,7 +143,6 @@ describe("requestIssues", () => {
   });
 
   it("нехватка баланса — округление вверх; только для ежегодного", () => {
-    // accrued 18,67 → не хватает 2 при 21 дне
     const period = { start: "2027-01-11", end: "2027-01-31" };
     expect(
       requestIssues({ ...base, period }, { today: TODAY, absences: [], days: 21, summary })
@@ -253,7 +251,6 @@ describe("конфликты и заместитель", () => {
     expect(rows[1]).toMatchObject({
       days: 5,
       isBelow: true,
-      // e1 (заявка), e2 и e3 в эти дни, у e4 — заявка без даты окончания
       minCoverage: { available: 1 },
       deputy: { deputyId: "e2", status: "absent" },
     });

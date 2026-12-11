@@ -1,8 +1,6 @@
 import { useId, type ComponentProps } from "react";
 import { cn } from "@/utils/cn";
 
-// ComponentProps<"input"> включает ref — в React 19 он передаётся как обычный проп,
-// поэтому {...register("email")} из react-hook-form работает без forwardRef.
 interface InputProps extends ComponentProps<"input"> {
   label?: string;
   error?: string;

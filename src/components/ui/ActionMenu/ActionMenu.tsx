@@ -5,18 +5,15 @@ import { cn } from "@/utils/cn";
 export interface ActionMenuItem {
   label: string;
   onSelect: () => void;
-  /** Красным — только удаление */
   danger?: boolean;
 }
 
 interface ActionMenuProps {
   items: ActionMenuItem[];
-  /** «Действия с заявкой 15 февр. – 1 мар.» */
   label: string;
   className?: string;
 }
 
-/** Меню «…» у строки: стрелки, Home/End, Esc и клик мимо закрывают, фокус возвращается на кнопку */
 const ActionMenu = ({ items, label, className }: ActionMenuProps) => {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);

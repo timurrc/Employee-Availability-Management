@@ -10,13 +10,10 @@ import { useSickLeaveForm } from "./useSickLeaveForm";
 
 interface SickLeaveFormProps {
   onClose: () => void;
-  /** Назначить постоянного заместителя прямо из формы (нет заместителя) */
   onAssignDeputy: (employee: IEmployee) => void;
-  /** Предвыбранный сотрудник */
   employeeId?: string;
 }
 
-/** Шит «Открыть больничный» — docs/design/screens/04-sick-leaves.md */
 const SickLeaveForm = ({ onClose, onAssignDeputy, employeeId }: SickLeaveFormProps) => {
   const sheet = useSickLeaveForm(onClose, employeeId);
   const { form, impact, employee, today } = sheet;

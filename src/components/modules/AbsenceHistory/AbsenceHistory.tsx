@@ -44,7 +44,6 @@ const Row = ({ absence, today }: { absence: IAbsence; today: ISODate }) => {
   );
 };
 
-/** План / История отсутствий: вкладки по ARIA, план — по умолчанию */
 const AbsenceHistory = ({ plan, history, today }: AbsenceHistoryProps) => {
   const [tab, setTab] = useState<Tab>("plan");
   const baseId = useId();

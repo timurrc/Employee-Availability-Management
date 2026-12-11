@@ -18,10 +18,6 @@ import {
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const DEFAULT_DAYS = "5";
 
-/**
- * Калькулятор сроков. Все параметры — в URL (?mode=add&from=2026-12-28&days=5&employee=e06),
- * чтобы ссылкой можно было поделиться. Пересчёт мгновенный, без кнопки «Посчитать».
- */
 export const useDeadlinesPage = () => {
   const [params, setParams] = useSearchParams();
   const availability = useAvailability();
@@ -33,7 +29,6 @@ export const useDeadlinesPage = () => {
   const to = params.get("to") ?? shiftISODate(today, 30);
   const employeeId = params.get("employee") ?? "";
 
-  // Календарь на годы за пределами текущего/следующего — подгружаем по требованию
   const fromYear = ISO.test(from) ? Number(from.slice(0, 4)) : Number(today.slice(0, 4));
   const extra = useCalendarYear(fromYear + 1, fromYear + 1 > Number(today.slice(0, 4)) + 1);
   const { calendar: baseCalendar, employees, absences, delegations, employeeById } = availability;
@@ -80,7 +75,6 @@ export const useDeadlinesPage = () => {
     fromError,
     fromInfo: !fromError ? fromNote(calendar, from) : null,
     daysRaw,
-    // Пустое значение тоже храним в URL — иначе поле нельзя очистить (вернётся 5)
     setDays: (value: string) =>
       setParams(
         (prev) => {

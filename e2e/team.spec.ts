@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-// Работает на моках: VITE_USE_MOCK=true в .env, даты моков — от сегодняшнего дня
 test.beforeEach(async ({ page }) => {
   await page.goto("/login");
   await page.getByRole("button", { name: /Руководитель: Кузнецов/ }).click();

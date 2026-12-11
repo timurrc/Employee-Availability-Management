@@ -20,9 +20,7 @@ import { formatDay, formatPeriod } from "@/utils/date";
 interface EmployeeNowProps {
   status: IPersonStatus;
   today: ISODate;
-  /** Сегодняшний день календаря — для «нерабочий день» */
   day: ICalendarDay;
-  /** На какую дату посчитан статус (ближайший рабочий, если сегодня выходной) */
   statusDate: ISODate;
   returnsOn: ISODate | null;
   permanentDeputy?: IEmployee;
@@ -30,14 +28,10 @@ interface EmployeeNowProps {
   next: IAbsence | null;
   employeeById: (id: string) => IEmployee | undefined;
   canSeeEln: boolean;
-  /** Ручные замещения на период — действующие и будущие */
   delegations?: IDelegation[];
-  /** «Изменить» постоянного заместителя — сам сотрудник, руководитель, HR */
   onChangeDeputy?: () => void;
-  /** «Назначить на период» — руководитель, HR */
   onDelegate?: () => void;
   onRemoveDelegation?: (delegation: IDelegation) => void;
-  /** Какое замещение сейчас снимается */
   removingId?: string | null;
 }
 
@@ -47,7 +41,6 @@ const Actions = ({ children }: { children: ReactNode }) => (
 
 const weekday = (date: ISODate) => format(fromISODate(date), "EEEE", { locale: ru });
 
-/** «Сейчас»: где человек, когда вернётся, кто за него — главный блок карточки */
 const EmployeeNow = ({
   status,
   today,

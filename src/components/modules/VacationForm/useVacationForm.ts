@@ -28,10 +28,8 @@ import {
   vacationSummary,
 } from "@/utils/vacation";
 
-/** С чем открыть форму: пусто, с датой начала (клик в календаре), черновик или отклонённая заявка */
 export interface IVacationFormInit {
   start?: ISODate;
-  /** Черновик — сохраняется в ту же заявку; отклонённая — даты копируются в новую */
   source?: IAbsence;
 }
 
@@ -39,10 +37,6 @@ export type PeriodMode = "range" | "length";
 
 const sendStatus = { draft: "draft", pending: "pending" } as const;
 
-/**
- * Форма «Новая заявка на отпуск»: период → расчёт → конфликты → заместитель → отправка.
- * Каждый блок считается только когда есть период; правила — в utils/vacation.
- */
 export const useVacationForm = (init: IVacationFormInit, onDone: () => void) => {
   const user = useAuthStore((state) => state.user);
   const { calendar, employees, absences, employeeById } = useAvailability();
@@ -74,7 +68,6 @@ export const useVacationForm = (init: IVacationFormInit, onDone: () => void) => 
   });
 
   const [mode, setMode] = useState<PeriodMode>("range");
-  /** Меняется при внешней правке периода — DateRangePicker пересоздаётся с новыми полями */
   const [pickerKey, setPickerKey] = useState(0);
   const [splitUnpaid, setSplitUnpaid] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
@@ -102,7 +95,6 @@ export const useVacationForm = (init: IVacationFormInit, onDone: () => void) => 
       ? requestConflict(calendar, department, employees, absences, request)
       : null;
   const deputy = request ? deputyCheck(deputyId || null, request, { employees, absences }) : null;
-  // Календарь года не загружен — праздники не учтены (getDay подставляет обычную пятидневку)
   const missingYears = period
     ? [...new Set([period.start, period.end].map((d) => Number(d.slice(0, 4))))].filter(
         (year) => !calendar.has(`${year}-01-01`),
@@ -122,7 +114,6 @@ export const useVacationForm = (init: IVacationFormInit, onDone: () => void) => 
     if (external) setPickerKey((key) => key + 1);
   };
 
-  /** Режим «начало + N календарных дней»: для ежегодного праздники продлевают отпуск */
   const setByLength = (start: ISODate, length: number) => {
     if (!start || !Number.isFinite(length) || length < 1) return setPeriod(null);
     const end =
@@ -132,13 +123,11 @@ export const useVacationForm = (init: IVacationFormInit, onDone: () => void) => 
     setPeriod({ start, end });
   };
 
-  /** «Сократить до 12»: столько дней, сколько есть на балансе */
   const shortenTo = (length: number) => {
     if (period)
       setPeriod({ start: period.start, end: vacationEndFor(calendar, period.start, length) }, true);
   };
 
-  /** Две заявки: ежегодный на доступные дни + без сохранения на остаток */
   const split =
     splitUnpaid && period && summary && summary.available >= 1
       ? (() => {
@@ -151,7 +140,6 @@ export const useVacationForm = (init: IVacationFormInit, onDone: () => void) => 
       : null;
 
   const isPending = create.isPending || update.isPending;
-  // formState — прокси: читаем при рендере, чтобы подписаться на изменения
   const { isDirty } = form.formState;
 
   const submit = (status: keyof typeof sendStatus) =>

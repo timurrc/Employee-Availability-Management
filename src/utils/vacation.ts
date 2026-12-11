@@ -32,7 +32,6 @@ import { formatDay, formatPeriod } from "./date";
 
 const round2 = (value: number) => Math.round(value * 100) / 100;
 
-/** Рабочий год: от годовщины приёма, которая не позже даты, — до следующей (не включая) */
 export const workingYear = (hireDate: ISODate, onDate: ISODate): IClosedPeriod => {
   const hire = fromISODate(hireDate);
   const now = fromISODate(onDate);
@@ -42,7 +41,6 @@ export const workingYear = (hireDate: ISODate, onDate: ISODate): IClosedPeriod =
   return { start: toISODate(start), end: shiftISODate(toISODate(addYears(start, 1)), -1) };
 };
 
-/** Заявка списывает дни с баланса ежегодного отпуска */
 const isCharged = (absence: IAbsence) =>
   absence.type === "vacation" &&
   (absence.status === "approved" || absence.status === "pending") &&
@@ -53,24 +51,15 @@ const chargeable = (calendar: CalendarIndex, absence: IAbsence) =>
 
 export interface IVacationSummary {
   year: IClosedPeriod;
-  /** Начислено в рабочем году + остаток прошлых лет */
   accrued: number;
   carryover: number;
-  /** Отгулено: согласованные части, которые уже начались */
   used: number;
-  /** Запланировано: на согласовании и согласованные будущие */
   planned: number;
   available: number;
   annual: number;
-  /** Была ли (или запланирована) часть ≥ 14 дней в рабочем году — ст. 125 */
   hasLongPart: boolean;
 }
 
-/**
- * Баланс ежегодного отпуска на дату: 28/12 ≈ 2,33 дня за месяц рабочего года плюс
- * остаток прошлых лет, минус использованное и запланированное в этом рабочем году.
- * excludeId — заявка, которую сейчас редактируют: её дни не должны списываться дважды.
- */
 export const vacationSummary = (
   calendar: CalendarIndex,
   employee: Pick<IEmployee, "id" | "hireDate" | "vacationCarryover">,
@@ -104,7 +93,6 @@ export const vacationSummary = (
   };
 };
 
-/** Баланс для подписи: целые — как есть, дробные — «12,33» */
 export const formatBalance = (value: number) =>
   Number.isInteger(value) ? String(value) : value.toFixed(2).replace(".", ",");
 
@@ -116,9 +104,7 @@ export interface IPeriodNote {
 
 export interface IRequestCalc {
   duration: IVacationDuration;
-  /** Первый рабочий день после отпуска */
   returnDate: ISODate;
-  /** Почему дата окончания такая: праздники (продлевают) и перенесённые выходные (входят) */
   notes: IPeriodNote[];
 }
 
@@ -150,15 +136,11 @@ export const requestCalc = (calendar: CalendarIndex, period: IClosedPeriod): IRe
 };
 
 export interface IRequestIssues {
-  /** Блокируют отправку — показываются под полем периода */
   errors: string[];
-  /** Сколько не хватает дней ежегодного отпуска; 0 — хватает */
   shortage: number;
-  /** Подсказка по ст. 125: info — ещё успеете, warning — уже не успеть */
   longPart: { level: "info" | "warning"; message: string } | null;
 }
 
-/** Проверка периода заявки: ошибки ввода, нехватка баланса, правило «часть ≥ 14 дней» */
 export const requestIssues = (
   request: { id?: string; employeeId: string; type: AbsenceType; period: IClosedPeriod },
   context: {
@@ -211,16 +193,12 @@ export const requestIssues = (
 };
 
 export interface IRequestConflict {
-  /** Рабочие дни ниже порога */
   days: ICoverage[];
-  /** Худший день — «доступно 3 из 6 (50%)» */
   worst: ICoverage;
   ranges: IClosedPeriod[];
-  /** Коллеги из отдела, которые тоже отсутствуют в эти даты (согласовано или на согласовании) */
   others: IAbsence[];
 }
 
-/** Склеивает даты подряд идущих рабочих дней в диапазоны с учётом выходных между ними */
 const toRanges = (calendar: CalendarIndex, dates: ISODate[]): IClosedPeriod[] =>
   dates.reduce<IClosedPeriod[]>((ranges, date) => {
     const last = ranges.at(-1);
@@ -229,7 +207,6 @@ const toRanges = (calendar: CalendarIndex, dates: ISODate[]): IClosedPeriod[] =>
     return ranges;
   }, []);
 
-/** Конфликт покрытия по заявке: null — порог не нарушен */
 export const requestConflict = (
   calendar: CalendarIndex,
   department: IDepartment,
@@ -270,16 +247,10 @@ export type DeputyCheckStatus = "ok" | "absent" | "none";
 
 export interface IDeputyCheck {
   status: DeputyCheckStatus;
-  /** Отсутствие заместителя, пересекающееся с заявкой */
   absence: IAbsence | null;
-  /** Кто фактически заместит по цепочке, если выбранный заместитель отсутствует */
   fallbackId: string | null;
 }
 
-/**
- * Сможет ли заместитель замещать в даты заявки. Если он сам отсутствует часть периода —
- * кто подхватит по цепочке (A → B → C) в первый день его отсутствия.
- */
 export const deputyCheck = (
   deputyId: string | null,
   request: { employeeId: string; period: IClosedPeriod },
@@ -299,7 +270,6 @@ export const deputyCheck = (
 
   const date =
     absence.period.start > request.period.start ? absence.period.start : request.period.start;
-  // Заявка заместителя может быть ещё на согласовании — считаем её действующей для прогноза
   const absences = context.absences.map((a) =>
     a.id === absence.id ? { ...a, status: "approved" as const } : a,
   );
@@ -311,23 +281,19 @@ export const deputyCheck = (
   return { status: "absent", absence, fallbackId };
 };
 
-/** Вкладки экрана по роли и вкладка по умолчанию — у руководителя очередь, если она не пуста */
 export const vacationTabsFor = (role: Role, queueSize: number) => {
   const tabs = VACATION_TABS_BY_ROLE[role];
   const fallback: VacationTab = role === "manager" && queueSize > 0 ? "queue" : "mine";
   return { tabs, fallback };
 };
 
-/** Заявки — всё, кроме больничных и командировок (их оформляют HR и руководитель) */
 export const isRequest = (absence: IAbsence) => absence.type !== "sick" && absence.type !== "trip";
 
-/** Мои заявки: новые периоды сверху */
 export const myRequests = (absences: IAbsence[], employeeId: string) =>
   absences
     .filter((a) => a.employeeId === employeeId && isRequest(a))
     .sort((a, b) => b.period.start.localeCompare(a.period.start));
 
-/** Отменить можно заявку на согласовании или согласованную, которая ещё не началась */
 export const canCancel = (absence: IAbsence, today: ISODate) =>
   absence.status === "pending" || (absence.status === "approved" && absence.period.start > today);
 
@@ -337,15 +303,10 @@ export interface IQueueRow {
   department: IDepartment | undefined;
   days: number;
   deputy: IDeputyCheck & { deputyId: string | null };
-  /** Худший рабочий день по покрытию, если заявку согласовать */
   minCoverage: ICoverage | null;
   isBelow: boolean;
 }
 
-/**
- * Очередь руководителя: заявки подчинённых на согласовании. Строки ниже порога — сверху,
- * дальше по дате начала.
- */
 export const approvalQueue = (
   calendar: CalendarIndex,
   context: {
@@ -404,10 +365,8 @@ export const approvalQueue = (
     );
 };
 
-/** Решения руководителя за сегодня — свёрнутый блок «Решены сегодня» */
 export const decidedToday = (absences: IAbsence[], managerId: string, today: ISODate) =>
   absences.filter((a) => a.decision?.byId === managerId && a.decision.at === today);
 
-/** «до 12 дек.» — подпись отсутствия заместителя */
 export const absenceUntil = (absence: IAbsence, today: ISODate) =>
   absence.period.end ? `до ${formatDay(absence.period.end, today)}` : "дата выхода неизвестна";

@@ -15,11 +15,9 @@ export const useCalendarYear = (year: number, enabled = true) =>
     queryFn: ({ signal }) => CalendarService.getYear(year, signal),
     staleTime: Infinity,
     enabled,
-    // 404 — год не загружен: это состояние экрана, а не сбой сети, повторять незачем
     retry: (count, error) => error.status !== 404 && count < 2,
   });
 
-/** Ответ сервера — готовый год: кладём в кэш, сроки и заявки пересчитаются сами */
 const usePutYear = () => {
   const queryClient = useQueryClient();
   return (year: ICalendarYear) =>

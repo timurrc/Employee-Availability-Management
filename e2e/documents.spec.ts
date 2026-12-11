@@ -1,6 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// Работает на моках: VITE_USE_MOCK=true в .env, даты моков — от сегодняшнего дня
 const loginAsEmployee = async (page: Page) => {
   await page.goto("/login");
   await page.getByRole("button", { name: /Сотрудник: Абрамов/ }).click();

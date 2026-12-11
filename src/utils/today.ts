@@ -30,7 +30,6 @@ export interface IAbsentRow {
   employee: IEmployee;
   status: IPersonStatus;
   absence: IAbsence;
-  /** Первый рабочий день на месте; null — неизвестно (открытый больничный) */
   returnsOn: ISODate | null;
   noDeputy: boolean;
 }
@@ -38,10 +37,6 @@ export interface IAbsentRow {
 const isNoDeputy = (status: IPersonStatus) =>
   status.deputy.status === "no_deputy" || status.deputy.status === "cycle";
 
-/**
- * Кто отсутствует на дату. «Нет замещающего» — сверху (это риск), дальше — кто раньше
- * выйдет; открытые больничные (дата выхода неизвестна) — в конце своей группы.
- */
 export const absentRows = (
   employees: IEmployee[],
   statusOf: StatusOf,
@@ -76,7 +71,6 @@ export interface ISoonRow {
   absence: IAbsence;
 }
 
-/** Ближайшее действующее отсутствие, которое начнётся после даты */
 const firstAfter = (absences: IAbsence[], date: ISODate, until?: ISODate) =>
   absences
     .filter(
@@ -84,7 +78,6 @@ const firstAfter = (absences: IAbsence[], date: ISODate, until?: ISODate) =>
     )
     .sort((a, b) => a.period.start.localeCompare(b.period.start))[0];
 
-/** Кто уйдёт в ближайшие `days` дней (сегодня он на месте) — по дате начала */
 export const soonRows = (
   employees: IEmployee[],
   absences: IAbsence[],
@@ -102,7 +95,6 @@ export const soonRows = (
     .sort((a, b) => a.absence.period.start.localeCompare(b.absence.period.start));
 };
 
-/** Ближайшее отсутствие среди людей — для пустого состояния «Все на месте» */
 export const nextAbsence = (absences: IAbsence[], employeeIds: Set<string>, date: ISODate) =>
   firstAfter(
     absences.filter((a) => employeeIds.has(a.employeeId)),
@@ -114,7 +106,6 @@ export interface ICoverageRow {
   coverage: ICoverage;
 }
 
-/** Покрытие подразделений на дату: ниже порога и ближе к нему — сверху */
 export const coverageRows = (
   departments: IDepartment[],
   employees: IEmployee[],
@@ -132,7 +123,6 @@ export const coverageRows = (
         a.department.name.localeCompare(b.department.name, "ru"),
     );
 
-/** Дни, когда покрытие подразделения ниже порога, — в ближайшие `days` дней */
 export const coverageRiskDays = (
   calendar: CalendarIndex,
   department: IDepartment,
@@ -154,7 +144,6 @@ export interface IUpcomingEvent {
   date: ISODate;
   kind: UpcomingEventKind;
   title: string;
-  /** Отсутствие — для иконки и цвета типа */
   absence?: IAbsence;
   documentId?: string;
 }
@@ -169,10 +158,6 @@ interface IEventsContext {
   days?: number;
 }
 
-/**
- * Мои ближайшие события: сроки моих этапов согласования, мои отсутствия
- * (согласованные и на согласовании), нерабочие и сокращённые дни.
- */
 export const upcomingEvents = ({
   userId,
   calendar,
@@ -258,13 +243,11 @@ export interface IPendingAction {
   kind: PendingActionKind;
   text: string;
   actionLabel: string;
-  /** Куда ведёт действие */
   target:
     | { page: "vacations" }
     | { page: "sick-leaves" }
     | { page: "team"; departmentId: string }
     | { page: "document"; id: string };
-  /** «Передать заместителю» выполняется прямо в строке, без перехода */
   delegate?: { documentId: string; stepId: string; toId: string };
 }
 
@@ -285,11 +268,6 @@ const nameOf = (employees: IEmployee[], id: string) => {
   return employee ? shortName(employee.fullName) : "сотрудник";
 };
 
-/**
- * Что ждёт действия пользователя. У каждой строки — одно действие.
- * Все: мои документы, где текущий этап стоит на отсутствующем. Руководитель: заявки
- * подчинённых и дни ниже порога. HR: больничные в отпуске и без замещающего.
- */
 export const pendingActions = ({
   userId,
   role,
@@ -391,7 +369,6 @@ export const pendingActions = ({
   return actions;
 };
 
-/** Ближайший праздник или перенесённый выходной после даты — для строки контекста дня */
 export const nextDayOff = (calendar: CalendarIndex, date: ISODate, scanDays = 180) =>
   eachISODate(shiftISODate(date, 1), shiftISODate(date, scanDays))
     .map((day) => getDay(calendar, day))

@@ -9,19 +9,13 @@ import { describeStatus, shortName } from "@/utils/availability";
 
 interface AddApproverProps {
   employees: IEmployee[];
-  /** Уже в маршруте — не предлагаем */
   excludeIds: string[];
-  /** Плановая дата старта нового этапа — статус показываем на неё */
   date: ISODate;
   statusOf: (employeeId: string, date: ISODate) => IPersonStatus;
   employeeById: (id: string) => IEmployee | undefined;
   onAdd: (employeeId: string) => void;
 }
 
-/**
- * Добавить согласующего. Отсутствующие не скрыты — в подписи статус на дату этапа
- * и кто замещает, чтобы выбрать осознанно.
- */
 const AddApprover = ({
   employees,
   excludeIds,

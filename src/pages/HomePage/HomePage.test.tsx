@@ -25,8 +25,6 @@ describe("HomePage", () => {
 
     expect(await screen.findByText("3 заявки на отпуск ждут решения")).toBeInTheDocument();
     const card = absentCard();
-    // В ИТ сегодня: Мельников (командировка) и Новиков (отгул). Заместитель Новикова — Мельников,
-    // он тоже отсутствует, поэтому цепочка идёт дальше: обоих замещает Григорьева
     expect(
       await within(card).findByRole("link", { name: "Мельников Роман Игоревич" }),
     ).toBeVisible();

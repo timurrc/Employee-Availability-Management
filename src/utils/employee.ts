@@ -5,11 +5,6 @@ import type { ISODate } from "@/types/common.types";
 const isClosedOut = (absence: IAbsence) =>
   absence.status === "rejected" || absence.status === "cancelled";
 
-/**
- * Отсутствия сотрудника для карточки: план (текущие и будущие, по дате начала),
- * история (прошедшие, отклонённые и отменённые — новые сверху) и ближайшее будущее.
- * Черновики видит только сам сотрудник.
- */
 export const splitAbsences = (
   absences: IAbsence[],
   employeeId: string,

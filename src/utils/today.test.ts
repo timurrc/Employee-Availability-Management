@@ -14,7 +14,7 @@ import {
   upcomingEvents,
 } from "./today";
 
-const TODAY = "2026-11-25"; // среда
+const TODAY = "2026-11-25";
 
 const DEPARTMENTS: IDepartment[] = [
   { id: "d1", name: "Юридический отдел", headId: "m", coverageThreshold: 60 },

@@ -40,7 +40,6 @@ const back = (
   </Link>
 );
 
-/** Документ и маршрут согласования — docs/design/screens/07-document-route.md */
 const DocumentPage = () => {
   const page = useDocumentPage();
   const { document, today } = page;

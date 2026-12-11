@@ -1,6 +1,5 @@
 import type { IAbsenceFilter } from "@/services/absence.service";
 
-/** Ключи TanStack Query. Все ключи только отсюда, чтобы инвалидация была предсказуемой. */
 export const QUERY_KEYS = {
   departments: {
     all: ["departments"] as const,

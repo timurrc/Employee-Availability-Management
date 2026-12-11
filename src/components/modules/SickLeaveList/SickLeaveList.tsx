@@ -24,7 +24,6 @@ interface SickLeaveListProps {
   today: ISODate;
   employeeById: (id: string) => IEmployee | undefined;
   stepsOf: (employeeId: string) => IStepOnEmployee[];
-  /** Какой отпуск сейчас продлевается — спиннер в кнопке */
   busyVacationId: string | null;
   onExtend: (row: ISickRow) => void;
   onClose: (row: ISickRow) => void;
@@ -57,10 +56,6 @@ const Period = ({ row, today }: { row: ISickRow; today: ISODate }) => {
   );
 };
 
-/**
- * Список больничных для HR. В строке — всё для решения: кто, сколько уже болеет,
- * ЭЛН, кто замещает, риски. Детали (история ЭЛН, документы) — по раскрытию.
- */
 const SickLeaveList = ({
   rows,
   today,

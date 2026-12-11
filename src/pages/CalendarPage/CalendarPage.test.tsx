@@ -22,7 +22,6 @@ describe("CalendarPage", () => {
     expect(screen.getByRole("region", { name: "Декабрь" })).toHaveTextContent(/раб. дн./);
     await userEvent.click(screen.getByRole("radio", { name: "I кв" }));
     expect(screen.getByRole("rowheader", { name: "Февраль" })).toBeInTheDocument();
-    // Не админ: импорта нет, клик по дню ничего не открывает
     expect(screen.queryByRole("button", { name: "Импорт JSON" })).toBeNull();
     await userEvent.click(screen.getByRole("button", { name: /^23 февраля 2027/ }));
     expect(screen.queryByRole("dialog")).toBeNull();

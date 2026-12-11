@@ -19,19 +19,12 @@ interface AbsentListProps {
   soon: ISoonRow[];
   date: ISODate;
   employeeById: (id: string) => IEmployee | undefined;
-  /** Строка поиска — для текста «ничего не найдено» */
   query: string;
   onResetQuery: () => void;
-  /** Ближайшее отсутствие — для «Все на месте» */
   next: { absence: IAbsence; employee: IEmployee } | null;
-  /** Руководитель и HR могут назначить замещающего */
   canAssign: boolean;
 }
 
-/**
- * Кто отсутствует на дату: человек · тег «В отпуске до 9 дек.» · кто замещает.
- * Ниже — свёрнутая группа «Скоро отсутствуют».
- */
 const AbsentList = ({
   rows,
   soon,

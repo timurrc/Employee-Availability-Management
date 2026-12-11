@@ -1,7 +1,3 @@
-/**
- * Тоны статусов: семантика (neutral/info/success/warning/danger) и категориальные
- * цвета типов отсутствия (abs-*). Классы выписаны целиком — Tailwind находит их по тексту.
- */
 export type Tone =
   | "neutral"
   | "info"
@@ -16,13 +12,9 @@ export type Tone =
   | "abs-dayoff";
 
 interface IToneClasses {
-  /** Текст и иконка */
   fg: string;
-  /** Подложка бейджа */
   bg: string;
-  /** Левая граница полосы отсутствия */
   border: string;
-  /** Заливка (полоса, точка) */
   fill: string;
 }
 

@@ -15,10 +15,6 @@ import { sickImpact, sickLeaveIssues } from "@/utils/sickLeave";
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
-/**
- * «Открыть больничный»: сотрудник, начало, окончание или «неизвестна», ЭЛН.
- * «Что это задевает» считается, как только выбраны сотрудник и дата начала.
- */
 export const useSickLeaveForm = (onDone: () => void, employeeId = "") => {
   const { employees, absences, employeeById } = useAvailability();
   const documents = useDocuments().data ?? [];

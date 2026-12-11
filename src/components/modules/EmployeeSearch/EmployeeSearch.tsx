@@ -12,16 +12,11 @@ import { matchesQuery } from "@/utils/text";
 const LIMIT = 8;
 
 interface EmployeeSearchProps {
-  /** Фокус сразу после появления (мобильный поиск по иконке) */
   autoFocus?: boolean;
   onDone?: () => void;
   className?: string;
 }
 
-/**
- * Глобальный поиск сотрудника (⌘K / Ctrl+K): результаты со статусом на сегодня,
- * Enter — карточка сотрудника. Комбобокс по ARIA 1.2.
- */
 const EmployeeSearch = ({ autoFocus, onDone, className }: EmployeeSearchProps) => {
   const { employees, statusOf, employeeById, isLoading } = useAvailability();
   const [query, setQuery] = useState("");
@@ -139,7 +134,6 @@ const EmployeeSearch = ({ autoFocus, onDone, className }: EmployeeSearchProps) =
                   id={optionId(index)}
                   role="option"
                   aria-selected={index === active}
-                  // mousedown, а не click: иначе blur инпута закроет список раньше
                   onMouseDown={(event) => {
                     event.preventDefault();
                     go(employee);

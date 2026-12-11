@@ -6,12 +6,10 @@ import { CALENDAR, makeEmployee } from "@/test/fixtures";
 import DeadlineExplain from "./DeadlineExplain";
 
 describe("DeadlineExplain", () => {
-  // Даты без года показываются только для текущего года — фиксируем «сегодня»
   beforeEach(() => vi.useFakeTimers({ now: new Date(2026, 10, 25), toFake: ["Date"] }));
   afterEach(() => vi.useRealTimers());
 
   it("срок через праздник: дата, рабочие дни и разбор «почему»", async () => {
-    // Старт пт 30 окт. 2026, 3 раб. дня: 2 и 3 нояб. рабочие, 4 нояб. — праздник → до 5 нояб.
     const deadline = stepDeadline(
       CALENDAR,
       { approverId: "a", durationDays: 3, start: "2026-10-30" },

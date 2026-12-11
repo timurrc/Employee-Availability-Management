@@ -9,9 +9,7 @@ import { cn } from "@/utils/cn";
 interface DeputyHintProps {
   resolution: IDeputyResolution;
   employeeById: (id: string) => IEmployee | undefined;
-  /** Действие при найденном заместителе: «Передать» */
   action?: ReactNode;
-  /** Действие, когда замещать некому: «Выбрать» */
   emptyAction?: ReactNode;
   className?: string;
 }
@@ -21,10 +19,6 @@ const nameOf = (employeeById: DeputyHintProps["employeeById"], id: string) => {
   return employee ? shortName(employee.fullName) : "сотрудник";
 };
 
-/**
- * Кто замещает. Цепочка A → B → C объясняется: «(Смирнов тоже отсутствует)».
- * Нет замещающего и цикл — явное danger-состояние с действием «Выбрать».
- */
 const DeputyHint = ({
   resolution,
   employeeById,

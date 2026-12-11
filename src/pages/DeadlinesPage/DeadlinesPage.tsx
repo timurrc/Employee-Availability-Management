@@ -24,7 +24,6 @@ const fullDate = (date: ISODate) => {
   return text;
 };
 
-/** Калькулятор сроков — docs/design/screens/08-deadline-calculator.md */
 const DeadlinesPage = () => {
   const page = useDeadlinesPage();
   const { add, between, today } = page;

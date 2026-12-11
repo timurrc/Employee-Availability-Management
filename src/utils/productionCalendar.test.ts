@@ -43,7 +43,7 @@ describe("productionCalendar", () => {
   });
 
   it("сетка месяца с понедельника, пустые клетки по краям", () => {
-    const weeks = monthWeeks(year2027, 2); // 1 февраля 2027 — понедельник
+    const weeks = monthWeeks(year2027, 2);
     expect(weeks[0]?.[0]?.date).toBe("2027-02-01");
     expect(weeks.every((week) => week.length === 7)).toBe(true);
     const march = monthWeeks(year2027, 3).flat();

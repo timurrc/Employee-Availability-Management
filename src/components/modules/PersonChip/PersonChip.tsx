@@ -14,23 +14,15 @@ type Person = Pick<IEmployee, "id" | "fullName" | "position">;
 
 interface PersonChipProps {
   person: Person;
-  /** Статус на дату; не передан — показываем только имя */
   status?: IPersonStatus;
-  /** Кто замещает — уже найденный по status.deputy.actorId */
   deputy?: Person | null;
   variant?: "inline" | "row" | "card";
   showPosition?: boolean;
-  /** Дата, на которую посчитан статус, — для формата «9 дек.» без года */
   date?: ISODate;
-  /** Без ссылки на карточку (например, внутри другой ссылки или кнопки) */
   noLink?: boolean;
   className?: string;
 }
 
-/**
- * Главный компонент продукта: имя + статус доступности + кто замещает.
- * «Сотрудник в штате ≠ сотрудник, который может подписать сегодня».
- */
 const PersonChip = ({
   person,
   status,

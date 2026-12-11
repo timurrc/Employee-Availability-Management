@@ -1,8 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// WCAG 2.2 AA: axe на каждом экране в светлой и тёмной теме.
-// Падаем на serious/critical — minor/moderate попадают в отчёт QA, но не блокируют.
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 const SCREENS: { path: string; heading: RegExp; account: RegExp }[] = [
@@ -21,7 +19,6 @@ const SCREENS: { path: string; heading: RegExp; account: RegExp }[] = [
 const audit = async (page: Page) => {
   const { violations } = await new AxeBuilder({ page })
     .withTags(TAGS)
-    // Кнопка React Query Devtools есть только в dev-сборке
     .exclude(".tsqd-parent-container")
     .analyze();
   return violations
@@ -46,7 +43,6 @@ for (const scheme of ["light", "dark"] as const) {
         await expect(page.getByRole("heading", { name: /^Сегодня, / })).toBeVisible();
         await page.goto(screen.path);
         await expect(page.getByRole("heading", { level: 1, name: screen.heading })).toBeVisible();
-        // Скелетоны сменились данными
         await expect(page.getByRole("status", { name: "Загрузка" })).toHaveCount(0);
         expect(await audit(page)).toEqual([]);
       });

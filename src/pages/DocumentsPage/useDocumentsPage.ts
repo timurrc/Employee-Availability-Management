@@ -15,7 +15,6 @@ import {
   type DocumentTab,
 } from "@/utils/document";
 
-/** «Документы»: вкладка, статус и тип — в URL; поиск по номеру и названию — локально */
 export const useDocumentsPage = () => {
   const user = useAuthStore((state) => state.user);
   const navigate = useNavigate();

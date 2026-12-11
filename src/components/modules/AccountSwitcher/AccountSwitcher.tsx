@@ -22,19 +22,13 @@ const THEMES: { value: Theme; label: string; icon: typeof Sun }[] = [
 ];
 
 interface AccountSwitcherProps {
-  /** Только аватар (сайдбар свёрнут) */
   compact?: boolean;
-  /** Только аватар на планшете (сайдбар-колонка) */
   compactOnTablet?: boolean;
 }
 
 const itemClass =
   "flex w-full cursor-pointer items-center gap-2.5 rounded-[var(--radius-md)] px-2 py-1.5 text-left outline-none hover:bg-[var(--color-surface-2)] focus-visible:bg-[var(--color-surface-2)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50";
 
-/**
- * Учётная запись внизу сайдбара. Меню: демо-учётки (смена роли без перезагрузки),
- * тема, сброс демо-данных, выход.
- */
 const AccountSwitcher = ({ compact = false, compactOnTablet = false }: AccountSwitcherProps) => {
   const { user, accounts, switchTo, pendingId, theme, setTheme, resetDemo, isResetting, logout } =
     useAccountSwitcher();
@@ -104,8 +98,7 @@ const AccountSwitcher = ({ compact = false, compactOnTablet = false }: AccountSw
           <Avatar name={user.name} size="md" />
         )}
         <span className={cn("flex min-w-0 flex-1 flex-col", hideText)}>
-          <span className="truncate font-medium">{user.name}</span>
-          {/* Пробел между строками: иначе в тексте кнопки «…вичРуководитель» не совпадает с aria-label */}{" "}
+          <span className="truncate font-medium">{user.name}</span>{" "}
           <span className="truncate text-sm text-[var(--color-text-muted)]">
             {roleLabel} · демо
           </span>

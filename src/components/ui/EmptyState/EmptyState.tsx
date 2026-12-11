@@ -6,12 +6,10 @@ interface EmptyStateProps {
   icon: LucideIcon;
   title: string;
   description?: string;
-  /** 0–1 действие: «Сбросить фильтры», «Подать заявку» */
   action?: ReactNode;
   className?: string;
 }
 
-/** Пустой список. Если есть хорошая новость — называем её: «Все на месте». */
 const EmptyState = ({ icon: Icon, title, description, action, className }: EmptyStateProps) => {
   return (
     <div className={cn("flex flex-col items-center gap-2 px-4 py-10 text-center", className)}>

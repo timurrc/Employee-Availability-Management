@@ -9,7 +9,6 @@ import { DocumentService } from "@/services/document.service";
 import { SickLeaveService } from "@/services/sickLeave.service";
 import { db } from "./db";
 
-// Проверка мок-API через настоящие сервисы и axios
 describe("мок-API", () => {
   it("отдаёт сотрудников с подразделением и руководителем", async () => {
     const employees = await EmployeeService.getAll();
@@ -23,9 +22,9 @@ describe("мок-API", () => {
     const today = toISODate(new Date());
     const items = await AbsenceService.getAll({ from: today, to: today });
     const ids = items.map((item) => item.id);
-    expect(ids).toContain("a03"); // открытый больничный без даты окончания
+    expect(ids).toContain("a03");
     expect(ids).toContain("a01");
-    expect(ids).not.toContain("a15"); // прошедший отпуск
+    expect(ids).not.toContain("a15");
   });
 
   it("собирает производственный календарь года и отдаёт 404 на незагруженный год", async () => {
@@ -103,7 +102,6 @@ describe("мок-API", () => {
   });
 
   it("постоянный заместитель: цикл запрещён", async () => {
-    // e04 → e05 → e06 → e07 → e08: назначить e04 заместителем e05 — цикл
     await expect(EmployeeService.setDeputy("e05", "e04")).rejects.toMatchObject({
       status: 422,
       message: expect.stringMatching(/^Создаст цикл: Громов/),

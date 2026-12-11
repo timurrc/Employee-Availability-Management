@@ -8,7 +8,6 @@ interface BadgeProps extends ComponentProps<"span"> {
   icon?: LucideIcon;
 }
 
-/** Статус: иконка + текст на подложке тона — цвет никогда не единственный сигнал */
 const Badge = ({ tone = "neutral", icon: Icon, className, children, ...props }: BadgeProps) => {
   const { fg, bg } = TONE_CLASSES[tone];
   return (

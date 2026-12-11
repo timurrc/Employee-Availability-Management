@@ -79,7 +79,6 @@ const Legend = () => (
   </ul>
 );
 
-/** Производственный календарь — docs/design/screens/05-production-calendar.md */
 const CalendarPage = () => {
   const page = useCalendarPage();
   const { summary } = page;

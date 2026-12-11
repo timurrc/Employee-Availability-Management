@@ -4,7 +4,6 @@ import react from "@vitejs/plugin-react";
 import { fileURLToPath, URL } from "node:url";
 import { defineConfig } from "vite";
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
@@ -17,7 +16,6 @@ export default defineConfig({
     css: false,
     coverage: {
       provider: "v8",
-      // Чистая логика предметной области — покрыта полностью
       include: ["src/core/**/*.ts"],
       exclude: ["src/core/**/*.test.ts"],
       thresholds: { 100: true },

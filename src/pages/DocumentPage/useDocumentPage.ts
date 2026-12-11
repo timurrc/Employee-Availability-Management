@@ -28,10 +28,6 @@ import {
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 let newStepId = 0;
 
-/**
- * Документ и маршрут. Черновик правится локально (порядок, сроки, передача, «Оставить») и
- * сохраняется целиком; у отправленного передача заместителю — сразу запросом, с «Отменить».
- */
 export const useDocumentPage = () => {
   const { id } = useParams<{ id: string }>();
   const user = useAuthStore((state) => state.user);
@@ -45,7 +41,6 @@ export const useDocumentPage = () => {
   const today = todayISO();
 
   const document = query.data;
-  /** Несохранённый маршрут черновика; null — как на сервере */
   const [draftSteps, setDraftSteps] = useState<IApprovalStep[] | null>(null);
   const [startInput, setStartInput] = useState(today);
   const [busyStepId, setBusyStepId] = useState<string | null>(null);
@@ -86,7 +81,6 @@ export const useDocumentPage = () => {
   const updateStep = (stepId: string, patch: Partial<IApprovalStep>) =>
     editSteps((current) => current.map((s) => (s.id === stepId ? { ...s, ...patch } : s)));
 
-  /** Изменить этап: в черновике — локально, у отправленного — запросом. Тост с «Отменить» */
   const changeStep = async (step: IApprovalStep, dto: IStepPatchDto, message: string) => {
     const previous: IStepPatchDto = {
       delegatedToId: step.delegatedToId ?? null,
@@ -129,7 +123,6 @@ export const useDocumentPage = () => {
   const delegateStep = (step: IApprovalStep, toId: string) =>
     void changeStep(step, { delegatedToId: toId }, `Этап передан: ${nameOf(toId)}`);
 
-  /** «Передать заместителям (N)» — все проблемные этапы, где заместитель найден */
   const delegateAll = async () => {
     const targets = issues.filter((issue) => issue.deputyId);
     if (canEdit) {
@@ -232,7 +225,6 @@ export const useDocumentPage = () => {
     totalWorkingDays,
     start: startInput,
     setStart: setStartInput,
-    /** Плановая дата старта нового этапа — для статуса в «Добавить согласующего» */
     nextStepStart: lastDue ?? start,
     isDirty: draftSteps !== null,
     busyStepId,

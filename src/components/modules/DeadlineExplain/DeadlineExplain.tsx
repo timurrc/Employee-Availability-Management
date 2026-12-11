@@ -8,23 +8,16 @@ import { cn } from "@/utils/cn";
 import { formatDay, formatPeriod, plural } from "@/utils/date";
 
 interface DeadlineExplainProps {
-  /** День старта — сам не считается: срок идёт со следующего рабочего дня */
   start: ISODate;
   due: ISODate;
   durationDays: number;
-  /** Праздники и перенесённые выходные внутри срока */
   extraDaysOff: IDayRange[];
-  /** Риск / подсказка под датой */
   children?: ReactNode;
   className?: string;
 }
 
 const days = (count: number) => plural(count, ["день", "дня", "дней"]);
 
-/**
- * Срок датой + разбор: «+3 календ. дня: 4 нояб. — День народного единства; 2 выходных».
- * Выходные считаются как разница: календарные дни − рабочие − праздники.
- */
 const DeadlineExplain = ({
   start,
   due,

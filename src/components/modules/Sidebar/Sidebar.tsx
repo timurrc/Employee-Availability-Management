@@ -8,15 +8,10 @@ import { useUiStore } from "@/store/ui.store";
 import { cn } from "@/utils/cn";
 
 interface SidebarProps {
-  /**
-   * responsive — колонка каркаса: на планшете иконки, на ≥ 1280 — по выбору пользователя;
-   * drawer — мобильная панель, всегда развёрнута
-   */
   mode?: "responsive" | "drawer";
   onNavigate?: () => void;
 }
 
-/** Боковая навигация по группам задач + учётная запись внизу — docs/design/screens/00 */
 const Sidebar = ({ mode = "responsive", onNavigate }: SidebarProps) => {
   const role = useAuthStore((state) => state.user?.role);
   const collapsedByUser = useUiStore((state) => state.sidebarCollapsed);
@@ -26,7 +21,6 @@ const Sidebar = ({ mode = "responsive", onNavigate }: SidebarProps) => {
 
   const isDrawer = mode === "drawer";
   const collapsed = !isDrawer && collapsedByUser;
-  /** Подписи скрыты: всегда при свёрнутом, на планшете — в режиме колонки */
   const hideLabel = cn(collapsed ? "sr-only" : !isDrawer && "md:max-xl:sr-only");
 
   return (

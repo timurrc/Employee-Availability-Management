@@ -65,7 +65,6 @@ describe("TeamTimeline", () => {
     await userEvent.click(screen.getByRole("gridcell", { name: /^Петров О., 8 декабря 2026/ }));
     expect(onEmptyCell).toHaveBeenCalledWith("2026-12-08");
 
-    // Чужая пустая ячейка ничего не делает
     await userEvent.click(screen.getByRole("gridcell", { name: /^Иванова А., 8 декабря 2026/ }));
     expect(onEmptyCell).toHaveBeenCalledTimes(1);
   });

@@ -6,7 +6,6 @@ export interface TableColumn<T> {
   key: string;
   header: ReactNode;
   cell: (row: T) => ReactNode;
-  /** Значение для сортировки; не задано — колонка не сортируется */
   sortValue?: (row: T) => string | number;
   align?: "left" | "right";
   className?: string;
@@ -16,12 +15,9 @@ interface TableProps<T> {
   columns: TableColumn<T>[];
   rows: T[];
   getRowId: (row: T) => string;
-  /** Подпись для скринридеров: «Заявки на отпуск» */
   caption: string;
   onRowClick?: (row: T) => void;
-  /** Что показать вместо пустой таблицы (EmptyState) */
   empty?: ReactNode;
-  /** Карточка строки для экранов < 768 px; без неё таблица скроллится по горизонтали */
   renderCard?: (row: T) => ReactNode;
   initialSort?: { key: string; direction: "asc" | "desc" };
   className?: string;
@@ -29,10 +25,6 @@ interface TableProps<T> {
 
 type Sort = { key: string; direction: "asc" | "desc" } | null;
 
-/**
- * Таблица: sticky-заголовок, строка 40 px, сортировка по клику на заголовок.
- * Действия строки кладутся в последнюю колонку и видны всегда — не только по hover.
- */
 const Table = <T,>({
   columns,
   rows,

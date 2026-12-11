@@ -14,10 +14,6 @@ interface DeputyDialogProps {
   onClose: () => void;
 }
 
-/**
- * Постоянный заместитель. Варианты, которые замкнут цепочку замещений, недоступны
- * с объяснением: «создаст цикл: Смирнов → Егорова». Сначала — коллеги по отделу.
- */
 const DeputyDialog = ({ employee, employees, onClose }: DeputyDialogProps) => {
   const mutation = useSetDeputy();
   const [deputyId, setDeputyId] = useState(employee.deputyId ?? "");
@@ -45,9 +41,7 @@ const DeputyDialog = ({ employee, employees, onClose }: DeputyDialogProps) => {
           : `${shortName(employee.fullName)}: постоянный заместитель снят`,
       );
       onClose();
-    } catch {
-      // Ошибка показывается в диалоге — mutation.error
-    }
+    } catch {}
   };
 
   return (

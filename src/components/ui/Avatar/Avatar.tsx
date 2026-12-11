@@ -10,21 +10,13 @@ const SIZES = {
 } as const;
 
 interface AvatarProps {
-  /** «Фамилия Имя Отчество» — инициалы из первых двух слов */
   name: string;
   size?: keyof typeof SIZES;
-  /** Кольцо цвета отсутствия — человек сегодня отсутствует */
   ring?: Tone;
-  /** Точка warning — отсутствие начнётся в ближайшие дни */
   soon?: boolean;
   className?: string;
 }
 
-/**
- * Инициалы в круге. Кольцо и точка — дополнительные сигналы: рядом всегда есть текст статуса,
- * поэтому аватар скрыт от скринридеров. Инициалы рисуются через ::before, а не текстом:
- * иначе они попадают в видимую подпись кнопки и расходятся с её aria-label (WCAG 2.5.3).
- */
 const Avatar = ({ name, size = "md", ring, soon, className }: AvatarProps) => {
   return (
     <span className={cn("relative inline-flex shrink-0", className)} aria-hidden>

@@ -41,12 +41,10 @@ const hrefOf = ({ target }: IPendingAction) => {
 
 interface TodayActionsProps {
   actions: IPendingAction[];
-  /** Выполнить действие на месте (передать этап заместителю) */
   onDelegate?: (action: IPendingAction) => void;
   delegatingId?: string | null;
 }
 
-/** «Ждут вашего действия»: строка = одно действие. Нечего делать — блока нет. */
 const TodayActions = ({ actions, onDelegate, delegatingId }: TodayActionsProps) => {
   const [expanded, setExpanded] = useState(false);
   if (actions.length === 0) return null;

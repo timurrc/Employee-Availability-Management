@@ -18,7 +18,6 @@ import { formatDay, formatPeriod } from "@/utils/date";
 interface AllRequestsProps {
   requests: IAbsence[];
   departments: IDepartment[];
-  /** Руководитель видит только свой отдел — фильтр по отделу не нужен */
   showDepartmentFilter: boolean;
   today: ISODate;
   employeeById: (id: string) => IEmployee | undefined;
@@ -28,7 +27,6 @@ const ALL = "";
 const STATUSES: AbsenceStatus[] = ["pending", "approved", "rejected", "cancelled"];
 const TYPES: AbsenceType[] = ["vacation", "unpaid", "study", "dayoff"];
 
-/** «Все заявки»: таблица с фильтрами, только чтение (HR не согласует отпуска) */
 const AllRequests = ({
   requests,
   departments,

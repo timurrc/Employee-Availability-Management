@@ -25,7 +25,6 @@ export const AbsenceService = {
     return data;
   },
 
-  /** Изменить черновик или отправить его на согласование */
   update: async (id: string, dto: IUpdateAbsenceDto) => {
     const { data } = await api.patch<IAbsence>(`/absences/${id}`, dto);
     return data;
@@ -36,13 +35,11 @@ export const AbsenceService = {
     return data;
   },
 
-  /** Продлить отпуск на дни больничного (ст. 124) или вернуть прежнюю дату */
   extendVacation: async (id: string, dto: IExtendVacationDto) => {
     const { data } = await api.patch<IAbsence>(`/absences/${id}/extend`, dto);
     return data;
   },
 
-  /** Удалить черновик */
   remove: async (id: string) => {
     await api.delete(`/absences/${id}`);
   },

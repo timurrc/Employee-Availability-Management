@@ -1,6 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// Работает на моках: VITE_USE_MOCK=true в .env, даты моков — от сегодняшнего дня
 const inputDate = (days: number) => {
   const date = new Date();
   date.setDate(date.getDate() + days);
@@ -31,7 +30,6 @@ test("сотрудник подаёт заявку, руководитель с�
   await expect(sheet).toBeHidden();
   await expect(page.getByText(/^Заявка отправлена/)).toBeVisible();
 
-  // Смена роли без выхода — переключатель в шапке
   await page.getByRole("button", { name: /Учётная запись/ }).click();
   await page.getByRole("menuitemradio", { name: /Руководитель/ }).click();
   await expect(page.getByRole("button", { name: /Учётная запись: Кузнецов/ })).toBeVisible();

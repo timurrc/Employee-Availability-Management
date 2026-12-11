@@ -8,15 +8,10 @@ import { formatPeriod } from "@/utils/date";
 interface AbsenceTagProps {
   type: AbsenceType;
   period?: IPeriod;
-  /** На согласовании / черновик — штриховка и пунктир */
   pending?: boolean;
   className?: string;
 }
 
-/**
- * Тип отсутствия: иконка + подпись + период. Согласованное — сплошная подложка с левой
- * границей; на согласовании — штриховка. Открытый больничный — «дата выхода неизвестна».
- */
 const AbsenceTag = ({ type, period, pending = false, className }: AbsenceTagProps) => {
   const { label, icon: Icon, tone } = ABSENCE_META[type];
   const { fg, bg, border } = TONE_CLASSES[tone];

@@ -7,32 +7,22 @@ const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const PLACEMENTS = {
-  /** Шит справа 480 px, на мобильном — во весь экран */
   right:
     "inset-y-0 right-0 w-full max-w-full sm:w-[480px] sm:rounded-l-[var(--radius-lg)] flex flex-col",
-  /** Диалог по центру: подтверждение, причина отказа */
   center:
     "top-1/2 left-1/2 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-[var(--radius-lg)] flex flex-col max-h-[calc(100dvh-2rem)]",
 } as const;
 
 interface ModalProps {
   title: string;
-  /** Закрытие по Esc, крестику и клику по подложке — решает вызывающий (например, спросить про черновик) */
   onClose: () => void;
   children: ReactNode;
-  /** Кнопки внизу — прилипают к низу шита */
   footer?: ReactNode;
   placement?: keyof typeof PLACEMENTS;
-  /** Подзаголовок под названием */
   description?: ReactNode;
   className?: string;
 }
 
-/**
- * Модальное окно: шит справа или диалог по центру. Ловушка фокуса, Esc, подложка,
- * после закрытия фокус возвращается туда, откуда открыли. Рендерится в body.
- * Вложенный диалог (подтверждение поверх шита) сам гасит свой Esc.
- */
 const Modal = ({
   title,
   onClose,

@@ -4,7 +4,6 @@ import MainLayout from "@/components/layouts/MainLayout/MainLayout";
 import ProtectedRoute from "@/components/layouts/ProtectedRoute/ProtectedRoute";
 import { ROUTES } from "@/constants/routes";
 
-// Каждая страница — отдельный чанк, грузится при переходе. Suspense — в MainLayout.
 const HomePage = lazy(() => import("@/pages/HomePage/HomePage"));
 const LoginPage = lazy(() => import("@/pages/LoginPage/LoginPage"));
 const TeamPage = lazy(() => import("@/pages/TeamPage/TeamPage"));

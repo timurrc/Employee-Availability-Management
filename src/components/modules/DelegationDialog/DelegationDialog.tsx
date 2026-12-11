@@ -13,15 +13,12 @@ import { formatPeriod } from "@/utils/date";
 interface DelegationDialogProps {
   employee: IEmployee;
   employees: IEmployee[];
-  /** Кто назначает — руководитель или HR */
   createdById: string;
   today: ISODate;
-  /** Период по умолчанию — например, текущее отсутствие */
   initial?: { start: ISODate; end: ISODate };
   onClose: () => void;
 }
 
-/** «Назначить на период»: ручное замещение важнее постоянного заместителя и цепочки */
 const DelegationDialog = ({
   employee,
   employees,
@@ -55,9 +52,7 @@ const DelegationDialog = ({
         `${deputy ? shortName(deputy.fullName) : "Сотрудник"} замещает ${shortName(employee.fullName)} ${formatPeriod({ start, end }, today)}`,
       );
       onClose();
-    } catch {
-      // Ошибка в диалоге — mutation.error
-    }
+    } catch {}
   };
 
   const colleagues = employees

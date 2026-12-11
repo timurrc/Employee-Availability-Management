@@ -5,14 +5,9 @@ import { useAuthStore } from "@/store/auth.store";
 import type { IAbsence } from "@/types/absence.types";
 import { useSetAbsenceStatus } from "./useAbsences";
 
-/**
- * Решения по заявке: согласовать (тост с «Отменить» 5 с), отклонить с причиной,
- * отменить свою. Нужен очереди руководителя, карточке отсутствия и «Моим заявкам».
- */
 export const useVacationDecision = () => {
   const user = useAuthStore((state) => state.user);
   const mutation = useSetAbsenceStatus();
-  /** По какой заявке идёт запрос — строка полупрозрачная, кнопка со спиннером */
   const [busyId, setBusyId] = useState<string | null>(null);
 
   const run = async (

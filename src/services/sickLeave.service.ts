@@ -6,7 +6,6 @@ import type {
   IOpenSickLeaveDto,
 } from "@/types/absence.types";
 
-/** Больничные — отдельные эндпоинты: их регистрирует HR, согласования нет */
 export const SickLeaveService = {
   open: async (dto: IOpenSickLeaveDto) => {
     const { data } = await api.post<IAbsence>("/sick-leaves", dto);

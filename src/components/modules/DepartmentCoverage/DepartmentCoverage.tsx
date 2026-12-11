@@ -7,7 +7,6 @@ interface DepartmentCoverageProps {
   rows: ICoverageRow[];
 }
 
-/** Покрытие по подразделениям на дату; клик — календарь команды этого отдела */
 const DepartmentCoverage = ({ rows }: DepartmentCoverageProps) => {
   return (
     <ul className="flex flex-col gap-1">

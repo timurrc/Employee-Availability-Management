@@ -22,7 +22,6 @@ interface UpcomingEventsProps {
   today: ISODate;
 }
 
-/** Мои ближайшие события хронологически: дата слева колонкой */
 const UpcomingEvents = ({ events, today }: UpcomingEventsProps) => {
   if (events.length === 0) {
     return <p className="text-[var(--color-text-muted)]">В ближайшие 30 дней событий нет.</p>;

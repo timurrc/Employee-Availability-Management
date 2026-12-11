@@ -24,7 +24,6 @@ export const CALC_MODES: { value: CalcMode; label: string }[] = [
 export const isCalcMode = (value: string | null): value is CalcMode =>
   CALC_MODES.some((mode) => mode.value === value);
 
-/** Ошибка поля N или null: целое, не 0, по модулю не больше 365 */
 export const daysError = (raw: string) => {
   const value = Number(raw);
   if (raw.trim() === "" || !Number.isInteger(value)) return "Целое число рабочих дней";
@@ -37,7 +36,6 @@ export type BreakdownItem =
   | { kind: "work"; date: ISODate; number: number; isShortened: boolean }
   | { kind: "off"; start: ISODate; end: ISODate; reason: string };
 
-/** Почему день нерабочий: название праздника, перенос или просто выходные */
 const offReason = (days: ICalendarDay[]) => {
   const notes = [...new Set(days.map((d) => d.note).filter(Boolean))] as string[];
   if (notes.length > 0) return notes.join(", ");
@@ -46,17 +44,11 @@ const offReason = (days: ICalendarDay[]) => {
 
 export interface IAddResult {
   result: ISODate;
-  /** Сколько календарных дней от «От» до результата */
   calendarDays: number;
   items: BreakdownItem[];
-  /** В интервале есть праздники или переносы (иначе разбор можно свернуть) */
   hasSpecial: boolean;
 }
 
-/**
- * Дата + N рабочих дней с разбором по дням: рабочие пронумерованы, подряд идущие
- * нерабочие склеены в интервал с причиной. Отсчёт — со следующего дня после «От».
- */
 export const addWithBreakdown = (
   calendar: CalendarIndex,
   from: ISODate,
@@ -99,7 +91,6 @@ export const addWithBreakdown = (
 
 export interface IFromNote {
   isWorking: boolean;
-  /** Первый рабочий день отсчёта, если «От» — нерабочий */
   firstWorking: ISODate;
   note?: string;
 }
@@ -120,7 +111,6 @@ export interface IBetweenResult {
   byMonth: { label: string; workingDays: number; hours: number }[];
 }
 
-/** Рабочие дни и часы между датами включительно; разбор по месяцам */
 export const betweenDates = (
   calendar: CalendarIndex,
   from: ISODate,
@@ -152,7 +142,6 @@ export const betweenDates = (
   };
 };
 
-/** Каких лет нет в календаре среди дат интервала — «праздники не учтены» */
 export const missingYears = (calendar: CalendarIndex, from: ISODate, to: ISODate) => {
   const [start, end] = from <= to ? [from, to] : [to, from];
   const years = new Set<number>();
@@ -162,10 +151,6 @@ export const missingYears = (calendar: CalendarIndex, from: ISODate, to: ISODate
   return [...years];
 };
 
-/**
- * Срок с учётом отсутствия исполнителя: обычный срок, срок «если ждать выхода»
- * и заместитель, которому можно передать (тогда — обычный срок).
- */
 export interface IWithAbsence {
   plain: IStepDeadline;
   waiting: IStepDeadline | null;

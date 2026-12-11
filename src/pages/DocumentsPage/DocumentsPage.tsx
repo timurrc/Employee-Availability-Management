@@ -33,7 +33,6 @@ const LoadingState = () => (
   </div>
 );
 
-/** Документы — docs/design/screens/07-document-route.md, «Список документов» */
 const DocumentsPage = () => {
   const page = useDocumentsPage();
   const { today } = page;

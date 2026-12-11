@@ -7,25 +7,18 @@ import type { ISODate } from "@/types/common.types";
 import { formatDay } from "./date";
 
 export interface IStatusView {
-  /** «В отпуске до 9 дек.», «С 1 дек. — отпуск», «Больничный, выход неизвестен» */
   text: string;
   tone: Tone;
   icon: LucideIcon;
-  /** Кольцо аватара — только если человек отсутствует на дату */
   ring?: Tone;
   soon: boolean;
 }
 
-/** «Кузнецов Дмитрий Александрович» → «Кузнецов Д.» */
 export const shortName = (fullName: string) => {
   const [last, first] = fullName.split(/\s+/);
   return first ? `${last} ${first[0]}.` : (last ?? fullName);
 };
 
-/**
- * Статус человека для подписи. null — на месте и ничего не предстоит:
- * в списках «На месте» не показываем (шум), карточка решает сама.
- */
 export const describeStatus = (
   { availability, upcoming }: IPersonStatus,
   today: ISODate,

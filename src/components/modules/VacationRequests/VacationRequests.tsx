@@ -20,9 +20,7 @@ interface VacationRequestsProps {
   calendar: CalendarIndex;
   today: ISODate;
   employeeById: (id: string) => IEmployee | undefined;
-  /** Кто согласует заявки этого сотрудника */
   managerId: string | null;
-  /** Заявка, по которой сейчас идёт действие — строка полупрозрачная */
   busyId: string | null;
   onEdit: (absence: IAbsence) => void;
   onCancel: (absence: IAbsence) => void;
@@ -38,7 +36,6 @@ const daysOf = (calendar: CalendarIndex, absence: IAbsence) => {
     : eachISODate(period.start, period.end).length;
 };
 
-/** «Мои заявки»: тип, период, дни, заместитель, статус; у отклонённой — причина и «Изменить даты» */
 const VacationRequests = ({
   requests,
   calendar,

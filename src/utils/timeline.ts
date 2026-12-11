@@ -37,10 +37,8 @@ export const TIMELINE_SCALES: Record<TimelineScale, { label: string; columnPx: n
 export const isTimelineScale = (value: string | null): value is TimelineScale =>
   value !== null && value in TIMELINE_SCALES;
 
-/** Открытый больничный рисуем до «сегодня + 3 дня» и растворяем — дату выхода не выдумываем */
 export const OPEN_SICK_TAIL_DAYS = 3;
 
-/** Период сетки, в который попадает дата: неделя с понедельника ×2, месяц или квартал */
 export const timelinePeriod = (scale: TimelineScale, anchor: ISODate): IClosedPeriod => {
   const date = fromISODate(anchor);
   if (scale === "2w") {
@@ -53,7 +51,6 @@ export const timelinePeriod = (scale: TimelineScale, anchor: ISODate): IClosedPe
   return { start: toISODate(startOfQuarter(date)), end: toISODate(endOfQuarter(date)) };
 };
 
-/** Начало соседнего периода: ‹ и › */
 export const shiftTimeline = (scale: TimelineScale, start: ISODate, step: 1 | -1): ISODate => {
   const date = fromISODate(start);
   if (scale === "2w") return toISODate(addWeeks(date, 2 * step));
@@ -62,7 +59,6 @@ export const shiftTimeline = (scale: TimelineScale, start: ISODate, step: 1 | -1
 
 const ROMAN = ["I", "II", "III", "IV"];
 
-/** «Декабрь 2026», «7–20 дек.», «IV кв. 2026» */
 export const timelineTitle = (scale: TimelineScale, period: IClosedPeriod, today: ISODate) => {
   const start = fromISODate(period.start);
   if (scale === "month") {
@@ -77,7 +73,6 @@ export const timelineTitle = (scale: TimelineScale, period: IClosedPeriod, today
 
 export interface ITimelineColumn {
   day: ICalendarDay;
-  /** Дня нет в загруженном производственном календаре — раскраска по сб/вс */
   isGuess: boolean;
 }
 
@@ -87,7 +82,6 @@ export const timelineColumns = (calendar: CalendarIndex, period: IClosedPeriod) 
     isGuess: !calendar.has(date),
   }));
 
-/** Видно в сетке: действующие и на согласовании; черновики — только автору. Отклонённые — нет. */
 export const isVisibleOnTimeline = (absence: IAbsence, viewerId?: string) =>
   isActiveAbsence(absence) ||
   absence.status === "pending" ||
@@ -95,18 +89,14 @@ export const isVisibleOnTimeline = (absence: IAbsence, viewerId?: string) =>
 
 export interface ITimelineBar {
   absence: IAbsence;
-  /** Первая колонка (с 0) и число колонок */
   column: number;
   span: number;
-  /** Отсутствие началось раньше / кончается позже видимого периода */
   cutStart: boolean;
   cutEnd: boolean;
-  /** Открытый больничный: хвост растворяется, на конце «?» */
   isOpen: boolean;
   isPending: boolean;
 }
 
-/** Полосы отсутствий сотрудника, обрезанные по периоду */
 export const timelineBars = (
   absences: IAbsence[],
   period: IClosedPeriod,
@@ -143,7 +133,6 @@ export interface IDayCoverage {
   isBelow: boolean;
 }
 
-/** Покрытие подразделения по рабочим дням периода; в нерабочие — null (столбика нет) */
 export const timelineCoverage = (
   columns: ITimelineColumn[],
   department: IDepartment,
@@ -163,12 +152,11 @@ export const timelineCoverage = (
     };
   });
 
-/** Склеивает даты ниже порога в отрезки подряд идущих рабочих дней: «21–23 дек.» */
 export const belowThresholdRanges = (coverage: (IDayCoverage | null)[]): IClosedPeriod[] => {
   const ranges: IClosedPeriod[] = [];
   let current: IClosedPeriod | null = null;
   for (const day of coverage) {
-    if (day === null) continue; // выходные не разрывают отрезок
+    if (day === null) continue;
     if (day.isBelow) {
       if (current) current.end = day.date;
       else current = { start: day.date, end: day.date };
@@ -186,7 +174,6 @@ export interface ITimelineGroup {
   employees: IEmployee[];
 }
 
-/** Группы по подразделениям: руководитель отдела первым, дальше по алфавиту */
 export const timelineGroups = (
   departments: IDepartment[],
   employees: IEmployee[],
@@ -219,7 +206,6 @@ const MONTHS_IN = [
   "декабре",
 ];
 
-/** «В декабре», «В IV кв. 2026», «7–20 дек.» — для «… никто не отсутствует» */
 export const periodPhrase = (scale: TimelineScale, period: IClosedPeriod, today: ISODate) => {
   const start = fromISODate(period.start);
   if (scale === "month") {

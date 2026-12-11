@@ -35,7 +35,6 @@ export const useEmployeePage = () => {
   const manager = employee?.managerId ? employeeById(employee.managerId) : undefined;
   const permanentDeputy = employee?.deputyId ? employeeById(employee.deputyId) : undefined;
 
-  // В нерабочий день статус показываем на ближайший рабочий
   const day = getDay(calendar, today);
   const statusDate = day.kind === "workday" ? today : nextWorkingDay(calendar, today);
   const status = id ? statusOf(id, statusDate) : undefined;
@@ -48,7 +47,6 @@ export const useEmployeePage = () => {
 
   const { plan, history, next } = splitAbsences(absences, id ?? "", today, { showDrafts: isSelf });
 
-  // Этапы, где сотрудник согласующий и решение ещё не принято
   const documents = (() => {
     if (!id || !viewer) return [];
     const canSeeAll = role === "manager" || role === "hr" || role === "admin";
@@ -64,13 +62,11 @@ export const useEmployeePage = () => {
       });
   })();
 
-  // Баланс видят сам сотрудник, его руководитель и HR — остальным блок не рендерится
   const canSeeBalance =
     isSelf || role === "hr" || (role === "manager" && employee?.managerId === viewer?.id);
   const balance =
     canSeeBalance && employee ? vacationSummary(calendar, employee, absences, today) : null;
 
-  // Постоянного заместителя меняют сам сотрудник, его руководитель и HR; на период — руководитель и HR
   const isManagerOf = role === "manager" && employee?.managerId === viewer?.id;
   const canChangeDeputy = isSelf || role === "hr" || isManagerOf;
   const canDelegate = role === "hr" || isManagerOf;
@@ -98,7 +94,6 @@ export const useEmployeePage = () => {
     openDelegation: canDelegate ? () => setDialog("delegation") : undefined,
     closeDialog: () => setDialog(null),
     delegations: ownDelegations,
-    /** Период по умолчанию для «Назначить на период» — текущее отсутствие, если дата окончания известна */
     delegationInitial:
       currentAbsence?.period.end != null
         ? { start: today, end: currentAbsence.period.end }

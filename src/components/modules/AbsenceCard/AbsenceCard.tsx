@@ -24,7 +24,6 @@ const EDGE = 8;
 
 interface AbsenceCardProps {
   absence: IAbsence;
-  /** Элемент, по которому кликнули: к нему крепится карточка и возвращается фокус */
   anchor: HTMLElement;
   onClose: () => void;
   employeeById: (id: string) => IEmployee | undefined;
@@ -35,11 +34,6 @@ interface AbsenceCardProps {
 
 const LINK = "text-sm font-medium text-[var(--color-primary)] hover:underline";
 
-/**
- * Поповер «Карточка отсутствия»: тип, период, статус, кто замещает, комментарий.
- * Руководитель согласует или отклоняет заявку подчинённого прямо здесь;
- * остальные решения (продлить больничный) — в своих разделах, сюда ведут ссылки.
- */
 const AbsenceCard = ({
   absence,
   anchor,
@@ -52,7 +46,6 @@ const AbsenceCard = ({
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState<{ top: number; left: number } | null>(null);
   const [rejecting, setRejecting] = useState(false);
-  // Диалог отказа рендерится в body — клики в нём не должны закрывать карточку
   const rejectingRef = useRef(false);
   const decision = useVacationDecision();
   const employee = employeeById(absence.employeeId);
@@ -72,7 +65,6 @@ const AbsenceCard = ({
   }, [anchor]);
 
   useEffect(() => {
-    // Esc и «Закрыть» возвращают фокус на ячейку; клик мимо — нет (фокус ушёл туда, куда кликнули)
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || rejectingRef.current) return;
       onClose();
@@ -91,7 +83,6 @@ const AbsenceCard = ({
     };
   }, [anchor, onClose]);
 
-  // Кто замещает: по факту на сегодня (или на первый день), а у заявки — кто назначен
   const checkDate = absence.period.start > today ? absence.period.start : today;
   const deputy = statusOf(absence.employeeId, checkDate).deputy;
   const plannedDeputyId = absence.deputyId ?? employee?.deputyId ?? null;
@@ -148,7 +139,6 @@ const AbsenceCard = ({
       aria-label={`${meta.label}${employee ? `: ${employee.fullName}` : ""}`}
       tabIndex={-1}
       className="fixed z-50 flex w-80 flex-col gap-3 rounded-[var(--radius-lg)] bg-[var(--color-elevated)] p-4 shadow-[var(--shadow-pop)] outline-none"
-      // Геометрия поповера зависит от позиции ячейки — классами не выразить
       style={position ?? { top: -9999, left: -9999 }}
     >
       <div className="flex items-start justify-between gap-2">

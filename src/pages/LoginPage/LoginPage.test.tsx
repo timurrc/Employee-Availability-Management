@@ -24,7 +24,6 @@ describe("LoginPage", () => {
     renderLogin();
     expect(
       await screen.findByRole("button", {
-        // Имя из видимого текста: «Руководитель: ФИО · должность» (jsdom склеивает span без пробела)
         name: /^Руководитель:\s?Кузнецов Дмитрий Александрович\s?· Руководитель ИТ-отдела$/,
       }),
     ).toBeEnabled();

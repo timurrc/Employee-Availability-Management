@@ -7,7 +7,6 @@ interface TextareaProps extends ComponentProps<"textarea"> {
   hint?: string;
 }
 
-/** Многострочное поле в стиле Input: комментарий к заявке, причина отказа */
 const Textarea = ({ label, error, hint, id, className, rows = 3, ...props }: TextareaProps) => {
   const generatedId = useId();
   const fieldId = id ?? generatedId;

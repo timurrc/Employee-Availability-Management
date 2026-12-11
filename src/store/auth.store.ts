@@ -10,11 +10,6 @@ interface AuthState {
   logout: () => void;
 }
 
-/**
- * Авторизация. Хранится в localStorage (persist), поэтому переживает перезагрузку.
- * В компонентах: const user = useAuthStore((s) => s.user) — всегда через селектор.
- * Вне React (axios): useAuthStore.getState().token
- */
 export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({

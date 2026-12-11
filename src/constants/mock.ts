@@ -5,11 +5,6 @@ import type { ISODate } from "@/types/common.types";
 import type { IDocument } from "@/types/document.types";
 import type { IDepartment, IEmployee, Role } from "@/types/employee.types";
 
-/**
- * Мок-данные. Отдаются MSW-хендлерами (src/mocks/handlers.ts) через in-memory базу (src/mocks/db.ts).
- * Даты отсутствий и документов считаются от сегодняшнего дня, чтобы демо всегда было «живым».
- * Тесты на логику дат используют фиксированные даты, а не эти данные.
- */
 const fromToday = (days: number): ISODate => toISODate(addDays(new Date(), days));
 
 export const MOCK_TOKEN = "mock-access-token";
@@ -32,7 +27,6 @@ type EmployeeRow = [
   role: Role,
 ];
 
-// Руководитель сотрудника — глава его подразделения; главы подчиняются генеральному директору
 const EMPLOYEE_ROWS: EmployeeRow[] = [
   ["e01", "Соколов Андрей Викторович", "Генеральный директор", "d-dir", "e02", "manager"],
   [
@@ -94,10 +88,6 @@ const EMPLOYEE_ROWS: EmployeeRow[] = [
   ["e30", "Степанова Ксения Ильинична", "Менеджер по продажам", "d-sales", null, "employee"],
 ];
 
-/**
- * Дата приёма и остаток отпуска прошлых лет. Дата приёма фиксирована (не «от сегодня»):
- * рабочий год и начисление считаются от неё. Кого нет в списке — принят 01.02.2021, остатка нет.
- */
 const HIRING: Record<string, [hireDate: ISODate, carryover: number]> = {
   e01: ["2015-04-01", 0],
   e04: ["2018-09-03", 6],
@@ -130,7 +120,6 @@ export const MOCK_EMPLOYEES: IEmployee[] = EMPLOYEE_ROWS.map(
   },
 );
 
-/** Учётные записи для демо-входа — по одной на роль */
 export const DEMO_ACCOUNTS: { employeeId: string; role: Role; label: string; hint: string }[] = [
   {
     employeeId: "e21",
@@ -178,7 +167,6 @@ const absence = (
 });
 
 export const MOCK_ABSENCES: IAbsence[] = [
-  // Сейчас нет на месте
   absence("a01", "e04", "vacation", 0, 13, "approved", { deputyId: "e05" }),
   absence("a02", "e06", "vacation", -3, 10, "approved"),
   absence("a03", "e12", "sick", -2, null, "open", {
@@ -194,24 +182,19 @@ export const MOCK_ABSENCES: IAbsence[] = [
       { number: "910987654322", start: fromToday(-1), end: fromToday(1) },
     ],
   }),
-  // Больничный пришёлся на согласованный отпуск — HR решает по ст. 124
   absence("a21", "e30", "vacation", -1, 12, "approved", {
     decision: { byId: "e27", at: fromToday(-30) },
   }),
-  // Открытый больничный без постоянного заместителя — «Нет замещающего»
   absence("a22", "e18", "sick", -1, null, "open", {
     elnNumber: "910246813579",
     elnHistory: [{ number: "910246813579", start: fromToday(-1), end: null }],
   }),
-  // Скоро
   absence("a07", "e19", "vacation", 5, 18, "approved", { deputyId: "e20" }),
   absence("a08", "e10", "study", 2, 4, "approved"),
   absence("a09", "e09", "trip", 7, 9, "approved", { comment: "Аудит филиала" }),
-  // Заявки на согласовании — в ИТ пересекаются (конфликт покрытия)
   absence("a10", "e21", "vacation", 20, 33, "pending"),
   absence("a11", "e23", "vacation", 21, 30, "pending"),
   absence("a12", "e24", "vacation", 30, 43, "pending"),
-  // Согласован раньше — вместе с заявками выше роняет покрытие ИТ ниже порога
   absence("a20", "e26", "vacation", 28, 35, "approved", {
     decision: { byId: "e19", at: fromToday(-10) },
   }),
@@ -219,7 +202,6 @@ export const MOCK_ABSENCES: IAbsence[] = [
   absence("a14", "e28", "vacation", 10, 16, "rejected", {
     decision: { byId: "e27", at: fromToday(-2), reason: "Пересекается с закрытием квартала" },
   }),
-  // История сотрудника e21 (демо-аккаунт «Сотрудник»): согласованный в прошлом и отклонённый
   absence("a18", "e21", "vacation", -120, -107, "approved", {
     decision: { byId: "e19", at: fromToday(-150) },
   }),
@@ -227,13 +209,11 @@ export const MOCK_ABSENCES: IAbsence[] = [
     comment: "Поездка с семьёй",
     decision: { byId: "e19", at: fromToday(-5), reason: "Сдача проекта" },
   }),
-  // Прошедшие
   absence("a15", "e11", "vacation", -40, -27, "approved"),
   absence("a16", "e29", "sick", -15, -8, "closed", { elnNumber: "910555444333" }),
   absence("a17", "e26", "unpaid", -20, -18, "approved"),
 ];
 
-/** Замещения на период, назначенные вручную (руководитель/HR) */
 export const MOCK_DELEGATIONS: IDelegation[] = [
   {
     id: "g01",
@@ -277,7 +257,6 @@ export const MOCK_DOCUMENTS: IDocument[] = [
     number: "Д-2026/114",
     title: "Договор поставки серверного оборудования",
     type: "contract",
-    // Автор — демо-«Сотрудник»: на «Сегодня» видно «Передать заместителю» (юрист в отпуске)
     authorId: "e21",
     createdAt: fromToday(-1),
     routeStartedAt: fromToday(0),

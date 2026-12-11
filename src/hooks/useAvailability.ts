@@ -14,7 +14,6 @@ import { useCalendarYear } from "./useCalendar";
 import { useDelegations } from "./useDelegations";
 import { useEmployees } from "./useEmployees";
 
-/** Отсутствие, которое начнётся в ближайшие SOON_DAYS дней (после date) */
 const upcomingAbsence = (absences: IAbsence[], employeeId: string, date: ISODate) => {
   const until = shiftISODate(date, SOON_DAYS);
   return (
@@ -30,12 +29,6 @@ const upcomingAbsence = (absences: IAbsence[], employeeId: string, date: ISODate
   );
 };
 
-/**
- * Статус доступности и заместитель любого сотрудника на дату. Собирает справочник,
- * отсутствия и производственный календарь (текущий и следующий год) и считает через src/core.
- * Ручные замещения на период учитываются в цепочке заместителей.
- * Нужен везде, где есть имя человека: PersonChip, поиск, маршрут согласования.
- */
 export const useAvailability = () => {
   const year = Number(todayISO().slice(0, 4));
   const employees = useEmployees();
@@ -44,7 +37,6 @@ export const useAvailability = () => {
   const next = useCalendarYear(year + 1);
   const delegations = useDelegations();
 
-  // Следующего года в календаре может ещё не быть (постановление не вышло) — это не ошибка
   const queries = [employees, absences, current];
 
   const calendar = useMemo(

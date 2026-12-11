@@ -17,7 +17,6 @@ import { useState, type KeyboardEvent, type ReactNode } from "react";
 import Button from "@/components/ui/Button/Button";
 import { cn } from "@/utils/cn";
 
-/** YYYY-MM-DD */
 type ISODate = string;
 
 export interface DateRange {
@@ -25,22 +24,17 @@ export interface DateRange {
   end: ISODate;
 }
 
-/** Как раскрасить день: ui не знает о производственном календаре — его передаёт вызывающий */
 export interface DayInfo {
   kind: "workday" | "weekend" | "holiday";
-  /** Тултип: название праздника, «Перенос с 20 февр.» */
   note?: string;
 }
 
 interface DateRangePickerProps {
   value: DateRange | null;
   onChange: (range: DateRange | null) => void;
-  /** Месяц, который показать первым; по умолчанию — месяц начала периода или текущий */
   initialMonth?: ISODate;
   dayInfo?: (date: ISODate) => DayInfo;
-  /** Живой расчёт под календарём: «14 календарных дней, из них 1 праздник → …» */
   summary?: ReactNode;
-  /** Один месяц вместо двух (узкие контейнеры); на мобильном — всегда один */
   single?: boolean;
   min?: ISODate;
   label?: string;
@@ -69,11 +63,6 @@ const defaultInfo = (date: ISODate): DayInfo => {
   return { kind: day === 0 || day === 6 ? "weekend" : "workday" };
 };
 
-/**
- * Выбор периода: два месяца рядом (на мобильном — один), дни раскрашены по календарю,
- * ввод с клавиатуры в полях ДД.ММ.ГГГГ, по сетке — стрелками.
- * Первый клик — начало, второй — конец (раньше начала — периоды меняются местами).
- */
 const DateRangePicker = ({
   value,
   onChange,
@@ -87,7 +76,6 @@ const DateRangePicker = ({
   const [month, setMonth] = useState(() =>
     startOfMonth(fromISO(initialMonth ?? value?.start ?? toISO(new Date()))),
   );
-  /** Выбрано только начало — ждём второй клик */
   const [anchor, setAnchor] = useState<ISODate | null>(null);
   const [hover, setHover] = useState<ISODate | null>(null);
   const [focused, setFocused] = useState<ISODate | null>(null);

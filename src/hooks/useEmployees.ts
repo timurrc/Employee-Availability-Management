@@ -4,7 +4,6 @@ import { QUERY_KEYS } from "@/constants/queryKeys";
 import { EmployeeService } from "@/services/employee.service";
 import type { IDepartment, IEmployee } from "@/types/employee.types";
 
-// Справочники меняются редко — держим их свежими дольше обычного
 const DIRECTORY_STALE_TIME = 5 * 60_000;
 
 export const useEmployees = () =>

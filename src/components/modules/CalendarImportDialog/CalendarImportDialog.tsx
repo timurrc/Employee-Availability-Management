@@ -27,10 +27,6 @@ const EXAMPLE = `{
   "shortened": ["2028-02-22"]
 }`;
 
-/**
- * Импорт года из JSON (формат ICalendarYearSource): файл → проверка → предпросмотр
- * «что изменится» и сводка до/после → подтверждение.
- */
 const CalendarImportDialog = ({ onDone, onClose }: CalendarImportDialogProps) => {
   const [source, setSource] = useState<ICalendarYearSource | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -70,9 +66,7 @@ const CalendarImportDialog = ({ onDone, onClose }: CalendarImportDialogProps) =>
     try {
       await mutation.mutateAsync(source);
       onDone(source.year);
-    } catch {
-      // mutation.error — в диалоге
-    }
+    } catch {}
   };
 
   return (

@@ -13,7 +13,6 @@ import {
 } from "./calendar";
 import { containsDate } from "./period";
 
-/** Если отсутствия пересекаются, показываем самое «сильное»: больничный важнее командировки */
 const TYPE_PRIORITY: Record<AbsenceType, number> = {
   sick: 0,
   trip: 1,
@@ -25,7 +24,6 @@ const TYPE_PRIORITY: Record<AbsenceType, number> = {
 
 const byPriority = (a: IAbsence, b: IAbsence) => TYPE_PRIORITY[a.type] - TYPE_PRIORITY[b.type];
 
-/** Действующее отсутствие сотрудника на дату (согласованное или больничный) */
 export const absenceOn = (
   absences: IAbsence[],
   employeeId: string,
@@ -42,11 +40,9 @@ export interface IAvailability {
   status: AvailabilityStatus;
   absence: IAbsence | null;
   day: ICalendarDay;
-  /** До какого числа отсутствует (включительно); null — неизвестно или не отсутствует */
   until: ISODate | null;
 }
 
-/** Статус сотрудника на дату. Отсутствие важнее выходного: в субботу отпуска — «в отпуске». */
 export const statusOn = (
   calendar: CalendarIndex,
   employeeId: string,
@@ -64,10 +60,6 @@ export const statusOn = (
   };
 };
 
-/**
- * Первый рабочий день начиная с даты, когда сотрудник на месте. Учитывает отсутствия
- * встык (отпуск → командировка). null — больничный открыт, дата выхода неизвестна.
- */
 export const availableFrom = (
   calendar: CalendarIndex,
   employeeId: string,
@@ -76,7 +68,6 @@ export const availableFrom = (
 ): ISODate | null => {
   let day = nextWorkingDay(calendar, date);
   let absence = absenceOn(absences, employeeId, day);
-  // Каждый шаг уходит за конец очередного отсутствия — цикл конечен
   while (absence) {
     if (absence.period.end === null) return null;
     day = nextWorkingDay(calendar, shiftISODate(absence.period.end, 1));
@@ -89,7 +80,6 @@ export interface IDeputyContext {
   employees: IEmployee[];
   absences: IAbsence[];
   delegations?: IDelegation[];
-  /** Тип документа — ручное замещение может действовать только на некоторые типы */
   documentType?: string;
 }
 
@@ -97,9 +87,7 @@ export type DeputyResolutionStatus = "self" | "deputy" | "no_deputy" | "cycle";
 
 export interface IDeputyResolution {
   status: DeputyResolutionStatus;
-  /** Кто фактически действует; null — некому */
   actorId: string | null;
-  /** Путь от исходного сотрудника: [A, B, C]. Для цикла — с повтором: [A, B, A] */
   chain: string[];
 }
 
@@ -118,12 +106,6 @@ const activeDelegation = (
         d.documentTypes.includes(documentType)),
   );
 
-/**
- * Кто действует за сотрудника на дату. Сотрудник «передаёт» полномочия, если отсутствует
- * или у него действует ручное замещение. Заместитель: ручное замещение → заместитель
- * из отсутствия → постоянный заместитель. Если заместитель тоже недоступен — идём дальше
- * по цепочке (A → B → C). Цикл и «нет замещающего» — явные состояния.
- */
 export const resolveDeputy = (
   employeeId: string,
   date: ISODate,
@@ -154,11 +136,6 @@ export const resolveDeputy = (
   return { status: "no_deputy", actorId: null, chain };
 };
 
-/**
- * Создаст ли назначение `candidateId` постоянным заместителем `employeeId` цикл.
- * Идём от кандидата по постоянным заместителям; если вернулись к сотруднику — цикл.
- * Возвращает путь от кандидата до сотрудника ([B, C, A]) или null, если цикла нет.
- */
 export const deputyCycle = (
   employees: IEmployee[],
   employeeId: string,
@@ -169,7 +146,6 @@ export const deputyCycle = (
   let current = candidateId;
   while (current !== employeeId) {
     const next = deputyOf.get(current) ?? null;
-    // Цепочка оборвалась или ушла в петлю, не проходящую через сотрудника, — цикла нет
     if (next === null || path.includes(next)) return null;
     path.push(next);
     current = next;
@@ -181,9 +157,7 @@ export interface ICoverage {
   date: ISODate;
   total: number;
   available: number;
-  /** Кто из подразделения отсутствует */
   absentIds: string[];
-  /** Доля доступных, % (целое) */
   percent: number;
   threshold: number;
   isBelowThreshold: boolean;
@@ -211,7 +185,6 @@ const coverage = (
   };
 };
 
-/** Покрытие подразделения на дату по действующим отсутствиям */
 export const departmentCoverage = (
   department: IDepartment,
   employees: IEmployee[],
@@ -220,11 +193,6 @@ export const departmentCoverage = (
 ): ICoverage =>
   coverage(department, employees, date, (id) => absenceOn(absences, id, date) !== null);
 
-/**
- * Покрытие подразделения по рабочим дням заявки — как если бы её согласовали.
- * Учитываются согласованные отсутствия и чужие заявки на согласовании — руководитель
- * видит конфликт до того, как одобрит обе.
- */
 export const requestCoverage = (
   calendar: CalendarIndex,
   department: IDepartment,
@@ -245,7 +213,6 @@ export const requestCoverage = (
     );
 };
 
-/** Рабочие дни, в которые покрытие подразделения упадёт ниже порога, если заявку согласуют */
 export const coverageConflicts = (
   calendar: CalendarIndex,
   department: IDepartment,

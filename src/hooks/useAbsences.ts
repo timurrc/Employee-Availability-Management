@@ -20,7 +20,6 @@ export const useAbsences = (filter: IAbsenceFilter = {}) =>
     queryFn: ({ signal }) => AbsenceService.getAll(filter, signal),
   });
 
-/** После любой мутации отсутствия пересчитываются все экраны: календарь, «Сегодня», отпуска */
 const useInvalidateAbsences = () => {
   const queryClient = useQueryClient();
   return () => queryClient.invalidateQueries({ queryKey: QUERY_KEYS.absences.all });

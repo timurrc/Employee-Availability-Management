@@ -27,7 +27,6 @@ export const DOCUMENT_STATUS_META: Record<DocumentStatus, { label: string; tone:
   rejected: { label: "Отклонён", tone: "danger" },
 };
 
-/** Срок этапа по умолчанию при добавлении согласующего, рабочих дней */
 export const DEFAULT_STEP_DAYS = 2;
 export const MAX_STEP_DAYS = 30;
 
@@ -43,13 +42,11 @@ export const documentStatus = (document: IDocument): DocumentStatus => {
 export const currentStepIndex = (document: IDocument) =>
   document.steps.findIndex((s) => s.status === "in_progress");
 
-/** Кто сейчас решает по этапу: заместитель, если этап передан, иначе согласующий */
 export const actorOf = (step: IApprovalStep) => step.delegatedToId ?? step.approverId;
 
 export const isOpenStep = (step: IApprovalStep) =>
   step.status === "waiting" || step.status === "in_progress";
 
-/** Документ считается от даты старта; у черновика — от выбранной в форме даты */
 export interface IRouteContext {
   calendar: CalendarIndex;
   employees: IEmployee[];
@@ -72,14 +69,9 @@ export interface IRouteIssue {
   step: IApprovalStep;
   index: number;
   deadline: IRouteStepDeadline;
-  /** Кому можно передать; null — некому (нет замещающего / цикл / открытый больничный) */
   deputyId: string | null;
 }
 
-/**
- * Проблемы маршрута: открытые этапы, где согласующий отсутствует на старте или уйдёт
- * до окончания срока, и инициатор ещё ничего не решил (не передал и не «оставил»).
- */
 export const routeIssues = (
   document: IDocument,
   deadlines: IRouteStepDeadline[],
@@ -91,7 +83,6 @@ export const routeIssues = (
     if (deadline.risk === "none" || deadline.risk === "waiting") return [];
     let deputyId = deadline.resolution.status === "deputy" ? deadline.resolution.actorId : null;
     if (deadline.risk === "absent_in_window" && deadline.absence) {
-      // На старте на месте — заместитель тот, кто замещает с первого дня отсутствия
       const later = resolveDeputy(step.approverId, deadline.absence.period.start, {
         employees: context.employees,
         absences: context.absences,
@@ -102,7 +93,6 @@ export const routeIssues = (
     return [{ step, index, deadline, deputyId }];
   });
 
-/** Дата вне загруженного календаря — срок посчитан только по выходным */
 export const isBeyondCalendar = (calendar: CalendarIndex, date: ISODate) =>
   calendar.size > 0 && !calendar.has(date);
 
@@ -120,16 +110,11 @@ export const isDocumentTab = (value: string | null): value is DocumentTab =>
 export interface IDocumentRow {
   document: IDocument;
   status: DocumentStatus;
-  /** Номер текущего этапа с 1; null — маршрут не идёт */
   stepNumber: number | null;
-  /** У кого документ сейчас (с учётом передачи) */
   currentId: string | null;
   currentDeadline: IRouteStepDeadline | null;
-  /** Есть нерешённая проблема в маршруте — «Риск срока» */
   atRisk: boolean;
-  /** Ожидаемая дата решения — срок последнего этапа */
   decisionDate: ISODate | null;
-  /** Дата последнего решения — для согласованных и отклонённых */
   decidedAt: ISODate | null;
 }
 

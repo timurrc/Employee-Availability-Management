@@ -18,18 +18,12 @@ const Page = ({ pathname }: { pathname: string }) => (
   </ErrorBoundary>
 );
 
-/**
- * Каркас: сайдбар (≥ 768) или выезжающая панель (< 768) + топбар + контент в Container.
- * Гость (экран входа) — без навигации. ErrorBoundary ловит падение страницы и
- * сбрасывается при смене роута; Suspense показывает скелетон lazy-страницы.
- */
 const MainLayout = () => {
   const { pathname } = useLocation();
   const isAuth = useAuthStore(selectIsAuth);
   const collapsed = useUiStore((state) => state.sidebarCollapsed);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
-  // Переход по ссылке закрывает мобильную панель
   const [prevPath, setPrevPath] = useState(pathname);
   if (prevPath !== pathname) {
     setPrevPath(pathname);

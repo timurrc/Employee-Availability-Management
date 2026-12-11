@@ -16,7 +16,6 @@ export const useLoginPage = () => {
     navigate(from, { replace: true });
   });
 
-  // ФИО и должность — из справочника; пока он грузится, строки показываются скелетоном
   const accounts = DEMO_ACCOUNTS.map((account) => {
     const employee = employees.data?.find((e) => e.id === account.employeeId);
     return { ...account, name: employee?.fullName, position: employee?.position };

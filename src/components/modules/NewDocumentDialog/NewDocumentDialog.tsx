@@ -13,7 +13,6 @@ interface NewDocumentDialogProps {
   onClose: () => void;
 }
 
-/** Новый документ — черновик: тип и название, маршрут собирается на странице документа */
 const NewDocumentDialog = ({ isPending, error, onCreate, onClose }: NewDocumentDialogProps) => {
   const [type, setType] = useState<DocumentType>("memo");
   const [title, setTitle] = useState("");

@@ -30,9 +30,7 @@ import {
 const NAME_PX = 240;
 const ROW_PX = 36;
 const HEADER_PX = 44;
-/** Больше строк — рендерим только видимые */
 const VIRTUAL_FROM = 50;
-/** Подпись в полосе — если она шире стольких колонок */
 const LABEL_MIN_SPAN = 3;
 
 export interface ITimelineGroupView {
@@ -48,7 +46,6 @@ type Row =
       key: string;
       employee: IEmployee;
       bars: ITimelineBar[];
-      /** Отсутствие по индексу колонки — для ячеек и скринридера */
       byColumn: (IAbsence | undefined)[];
     };
 
@@ -58,17 +55,12 @@ interface TeamTimelineProps {
   absences: IAbsence[];
   scale: TimelineScale;
   today: ISODate;
-  /** Поиск подсвечивает строки, не скрывая остальных */
   query: string;
-  /** Чья строка: клик по пустой ячейке — новая заявка */
   viewerId?: string;
-  /** Ячейка, к которой прокрутить (сводка «ниже порога») */
   scrollToDate?: ISODate | null;
   onOpenAbsence: (absence: IAbsence, anchor: HTMLElement) => void;
   onEmptyCell: (date: ISODate) => void;
-  /** Данные обновляются — сетка полупрозрачная */
   isFetching?: boolean;
-  /** Люди ещё грузятся: шапка дат уже есть, строки — скелетоны */
   isLoading?: boolean;
 }
 
@@ -89,11 +81,6 @@ const columnBg = ({ day }: ITimelineColumn) =>
 const TODAY_LINE =
   "after:pointer-events-none after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 after:-translate-x-1/2 after:bg-[var(--color-cal-today)]";
 
-/**
- * Календарь команды: строки — сотрудники (по подразделениям), колонки — дни.
- * Своя CSS-сетка, role="grid" с навигацией стрелками; > 50 строк — виртуализация.
- * Полосы — визуальный слой поверх ячеек; ячейка сама объявляет, что в ней.
- */
 const TeamTimeline = ({
   columns,
   groups,
@@ -124,7 +111,6 @@ const TeamTimeline = ({
       ...group.employees.map((employee) => {
         const bars = timelineBars(byEmployee.get(employee.id) ?? [], period, today);
         const byColumn: (IAbsence | undefined)[] = [];
-        // Согласованное поверх заявки: сначала рисуем pending, потом действующие
         [...bars]
           .sort((a, b) => Number(b.isPending) - Number(a.isPending))
           .forEach((bar) => {
@@ -136,7 +122,6 @@ const TeamTimeline = ({
   }, [groups, absences, columns, today]);
 
   const isVirtual = rows.length > VIRTUAL_FROM;
-  // Компилятор React пропускает этот компонент из-за useVirtualizer — это ожидаемо
   // eslint-disable-next-line react-hooks/incompatible-library
   const virtualizer = useVirtualizer({
     count: rows.length,
@@ -156,7 +141,6 @@ const TeamTimeline = ({
     ? virtualizer.getTotalSize() - (items.at(-1)!.end - HEADER_PX)
     : 0;
 
-  // Роуминг-фокус: одна ячейка в tab-порядке, остальные — стрелками
   const personRows = useMemo(
     () => rows.flatMap((row, index) => (row.kind === "person" ? [index] : [])),
     [rows],
@@ -316,7 +300,6 @@ const TeamTimeline = ({
                   "w-1/2 max-w-3 min-w-0.5 rounded-t-[2px]",
                   day.isBelow ? "bg-[var(--color-danger)]" : "bg-[var(--color-border-strong)]",
                 )}
-                // Высота столбика = доля доступных
                 style={{ height: `${Math.max(day.percent, 4) * 0.24}px` }}
               />
             )}

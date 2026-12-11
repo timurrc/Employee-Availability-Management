@@ -16,15 +16,10 @@ interface AlertProps {
   tone: AlertTone;
   title?: ReactNode;
   children?: ReactNode;
-  /** Кнопки под текстом: «Сократить до 12», «Повторить» */
   actions?: ReactNode;
   className?: string;
 }
 
-/**
- * Плашка-предупреждение в форме или карточке: иконка + текст на подложке тона.
- * danger объявляется скринридеру сразу (role="alert"), остальные — вежливо.
- */
 const Alert = ({ tone, title, children, actions, className }: AlertProps) => {
   const Icon = ICONS[tone];
   const { fg, bg } = TONE_CLASSES[tone];

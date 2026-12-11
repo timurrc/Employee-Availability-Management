@@ -24,10 +24,6 @@ import {
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
-/**
- * «Отпуска»: вкладка в URL (?tab=mine|queue|all), ?start=YYYY-MM-DD открывает форму
- * с датой начала (клик по своей пустой ячейке в календаре команды).
- */
 export const useVacationsPage = () => {
   const user = useAuthStore((state) => state.user);
   const [params, setParams] = useSearchParams();
@@ -68,7 +64,6 @@ export const useVacationsPage = () => {
     }
   };
 
-  // Руководитель видит заявки своего отдела, HR и админ — все. Черновики — личные.
   const allRequests = absences.filter(
     (a) =>
       isRequest(a) &&

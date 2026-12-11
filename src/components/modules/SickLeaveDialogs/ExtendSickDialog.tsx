@@ -9,17 +9,14 @@ import { formatEln } from "@/utils/sickLeave";
 
 interface ExtendSickDialogProps {
   leave: IAbsence;
-  /** «Иванов П.» */
   name: string;
   today: ISODate;
   isPending: boolean;
-  /** Ошибка сервера — показываем в диалоге, данные не теряются */
   error?: string;
   onConfirm: (dto: IExtendSickLeaveDto) => void;
   onClose: () => void;
 }
 
-/** Продление: новый ЭЛН (если выдан) и новая ожидаемая дата — или «Неизвестна» */
 const ExtendSickDialog = ({
   leave,
   name,

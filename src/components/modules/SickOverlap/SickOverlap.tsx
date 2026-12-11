@@ -13,10 +13,6 @@ interface SickOverlapProps {
   onExtend: (overlap: ISickOverlapView) => void;
 }
 
-/**
- * Больничный пришёлся на отпуск (ст. 124 ТК РФ): отпуск продлевается на эти дни
- * или переносится. Пока больничный открыт, точное число дней неизвестно — продлить нельзя.
- */
 const SickOverlap = ({ leave, overlap, today, isPending, onExtend }: SickOverlapProps) => {
   const vacation = overlap.vacation.period;
   return (

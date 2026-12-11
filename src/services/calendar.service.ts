@@ -12,7 +12,6 @@ export const CalendarService = {
     return data;
   },
 
-  /** Правка одного дня (админ) — в ответе пересобранный год */
   setDay: async (date: ISODate, dto: ISetCalendarDayDto) => {
     const { data } = await api.put<ICalendarYear>(
       `/calendar/${date.slice(0, 4)}/days/${date}`,
@@ -21,7 +20,6 @@ export const CalendarService = {
     return data;
   },
 
-  /** Загрузить или заменить год целиком */
   importYear: async (source: ICalendarYearSource) => {
     const { data } = await api.put<ICalendarYear>(`/calendar/${source.year}`, source);
     return data;
