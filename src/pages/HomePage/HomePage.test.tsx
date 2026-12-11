@@ -31,7 +31,7 @@ describe("HomePage", () => {
     expect(within(card).queryByText("Нет замещающего")).toBeNull();
     expect(within(card).getAllByText(/Григорьева/)).toHaveLength(2);
     expect(screen.getByRole("meter", { name: "Покрытие: ИТ-отдел" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Заявка на отпуск" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Заявка на отпуск" })).toBeNull();
   });
 
   it("«Все» и поиск по ФИО; ничего не найдено — сброс", async () => {
