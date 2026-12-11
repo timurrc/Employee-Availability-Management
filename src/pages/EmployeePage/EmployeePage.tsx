@@ -1,5 +1,5 @@
-import { ChevronLeft, Mail, UserRoundSearch } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Mail, UserRoundSearch } from "lucide-react";
+import { Link } from "react-router-dom";
 import AbsenceHistory from "@/components/modules/AbsenceHistory/AbsenceHistory";
 import DelegationDialog from "@/components/modules/DelegationDialog/DelegationDialog";
 import DeputyDialog from "@/components/modules/DeputyDialog/DeputyDialog";
@@ -8,6 +8,7 @@ import PersonChip from "@/components/modules/PersonChip/PersonChip";
 import VacationBalance from "@/components/modules/VacationBalance/VacationBalance";
 import Avatar from "@/components/ui/Avatar/Avatar";
 import Badge from "@/components/ui/Badge/Badge";
+import Breadcrumbs from "@/components/ui/Breadcrumbs/Breadcrumbs";
 import Card from "@/components/ui/Card/Card";
 import EmptyState from "@/components/ui/EmptyState/EmptyState";
 import ErrorState from "@/components/ui/ErrorState/ErrorState";
@@ -29,26 +30,14 @@ const LoadingState = () => (
           <Skeleton className="h-4 w-96 max-w-full" />
         </div>
       </div>
-      <Skeleton className="h-36 w-full rounded-[var(--radius-lg)]" />
+      <Skeleton className="h-36 w-full rounded-[var(--radius-xl)]" />
     </Delayed>
   </div>
 );
 
 const EmployeePage = () => {
   const page = useEmployeePage();
-  const navigate = useNavigate();
   const { employee, today } = page;
-
-  const back = (
-    <button
-      type="button"
-      onClick={() => (window.history.length > 1 ? navigate(-1) : navigate(ROUTES.TEAM))}
-      className="inline-flex cursor-pointer items-center gap-1 self-start text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
-    >
-      <ChevronLeft className="size-4" aria-hidden />
-      Назад
-    </button>
-  );
 
   if (page.isLoading) return <LoadingState />;
 
@@ -79,7 +68,10 @@ const EmployeePage = () => {
 
   return (
     <div className="flex flex-col gap-6">
-      {back}
+      <Breadcrumbs
+        className="-mb-3 -ml-1"
+        items={[{ label: "Команда", to: ROUTES.TEAM }, { label: employee.fullName }]}
+      />
 
       <PageHeader
         leading={<Avatar name={employee.fullName} size="xl" ring={view?.ring} soon={view?.soon} />}
@@ -99,7 +91,7 @@ const EmployeePage = () => {
         actions={
           <a
             href={`mailto:${employee.email}`}
-            className="inline-flex h-9 items-center gap-2 rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-elevated)] px-3.5 font-medium hover:bg-[var(--color-surface-2)]"
+            className="inline-flex h-9 items-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-field)] px-3.5 font-medium hover:bg-[var(--color-surface-3)]"
           >
             <Mail className="size-4" aria-hidden />
             Написать

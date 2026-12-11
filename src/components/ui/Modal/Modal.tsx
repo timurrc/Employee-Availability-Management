@@ -8,9 +8,9 @@ const FOCUSABLE =
 
 const PLACEMENTS = {
   right:
-    "inset-y-0 right-0 w-full max-w-full sm:w-[480px] sm:rounded-l-[var(--radius-lg)] flex flex-col",
+    "inset-y-0 right-0 w-full max-w-full sm:w-[480px] sm:rounded-l-[var(--radius-xl)] flex flex-col",
   center:
-    "top-1/2 left-1/2 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-[var(--radius-lg)] flex flex-col max-h-[calc(100dvh-2rem)]",
+    "top-1/2 left-1/2 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-[var(--radius-xl)] flex flex-col max-h-[calc(100dvh-2rem)]",
 } as const;
 
 interface ModalProps {
@@ -95,7 +95,7 @@ const Modal = ({
           className,
         )}
       >
-        <header className="flex items-start justify-between gap-3 border-b border-[var(--color-border)] px-5 py-4">
+        <header className="flex items-start justify-between gap-3 px-5 pt-5 pb-2">
           <div className="flex flex-col gap-0.5">
             <h2 id={titleId} className="text-md font-semibold">
               {title}
@@ -119,7 +119,7 @@ const Modal = ({
           {children}
         </div>
         {footer && (
-          <footer className="flex flex-wrap items-center justify-end gap-2 border-t border-[var(--color-border)] px-5 py-3">
+          <footer className="flex flex-wrap items-center justify-end gap-2 px-5 pt-2 pb-5">
             {footer}
           </footer>
         )}

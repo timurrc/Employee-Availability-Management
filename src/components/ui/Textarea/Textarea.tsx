@@ -25,8 +25,8 @@ const Textarea = ({ label, error, hint, id, className, rows = 3, ...props }: Tex
         aria-invalid={Boolean(error)}
         aria-describedby={error || hint ? noteId : undefined}
         className={cn(
-          "resize-y rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-3 py-2 transition-colors outline-none placeholder:text-[var(--color-text-subtle)] focus:border-[var(--color-focus)]",
-          error && "border-[var(--color-danger)]",
+          "resize-y rounded-[var(--radius-md)] bg-[var(--color-field)] px-3 py-2 transition-colors outline-none placeholder:text-[var(--color-text-subtle)] hover:bg-[var(--color-surface-3)] focus:bg-[var(--color-bg)] focus:ring-2 focus:ring-[var(--color-focus)]",
+          error && "ring-2 ring-[var(--color-danger)]",
           className,
         )}
         {...props}

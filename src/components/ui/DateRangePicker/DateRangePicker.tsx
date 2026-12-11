@@ -275,7 +275,7 @@ const DateInput = ({ label, value, onChange }: DateInputProps) => (
       placeholder="ДД.ММ.ГГГГ"
       inputMode="numeric"
       maxLength={10}
-      className="h-9 w-32 rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-3 text-base text-[var(--color-text)] tabular-nums outline-none focus:border-[var(--color-focus)]"
+      className="h-9 w-32 rounded-[var(--radius-md)] bg-[var(--color-field)] px-3 text-base text-[var(--color-text)] tabular-nums transition-colors outline-none hover:bg-[var(--color-surface-3)] focus:bg-[var(--color-bg)] focus:ring-2 focus:ring-[var(--color-focus)]"
     />
   </label>
 );

@@ -195,12 +195,12 @@ const TeamTimeline = ({
   const header = (
     <div
       role="row"
-      className="sticky top-0 z-20 grid border-b border-[var(--color-border)] bg-[var(--color-elevated)]"
+      className="sticky top-0 z-20 grid border-b border-[var(--color-border)] bg-[var(--color-card)]"
       style={{ ...template, height: HEADER_PX }}
     >
       <div
         role="columnheader"
-        className="sticky left-0 z-10 flex items-end border-r border-[var(--color-border)] bg-[var(--color-elevated)] px-3 pb-1.5 text-xs font-medium text-[var(--color-text-muted)]"
+        className="sticky left-0 z-10 flex items-end border-r border-[var(--color-border)] bg-[var(--color-card)] px-3 pb-1.5 text-xs font-medium text-[var(--color-text-muted)]"
       >
         Сотрудник
       </div>
@@ -262,12 +262,12 @@ const TeamTimeline = ({
         key={`g-${group.department.id}`}
         role="row"
         aria-rowindex={index + 2}
-        className="grid border-b border-[var(--color-border)] bg-[var(--color-surface)]"
+        className="grid border-b border-[var(--color-border)] bg-[var(--color-surface-2)]"
         style={{ ...template, height: ROW_PX }}
       >
         <div
           role="rowheader"
-          className="sticky left-0 z-10 flex items-center gap-3 border-r border-[var(--color-border)] bg-[var(--color-surface)] px-3"
+          className="sticky left-0 z-10 flex items-center gap-3 border-r border-[var(--color-border)] bg-[var(--color-surface-2)] px-3"
         >
           <span className="min-w-0 flex-1 truncate text-sm font-semibold">
             {group.department.name}
@@ -364,7 +364,7 @@ const TeamTimeline = ({
           role="rowheader"
           className={cn(
             "sticky left-0 z-10 flex min-w-0 items-center gap-2 border-r border-[var(--color-border)] px-3",
-            isFound ? "bg-[var(--color-primary-soft)]" : "bg-[var(--color-elevated)]",
+            isFound ? "bg-[var(--color-primary-soft)]" : "bg-[var(--color-card)]",
           )}
           style={{ gridColumn: 1, gridRow: 1 }}
         >
@@ -432,7 +432,7 @@ const TeamTimeline = ({
     <div
       ref={scrollRef}
       className={cn(
-        "max-h-[calc(100svh-15rem)] min-h-64 overflow-auto rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-elevated)] transition-opacity",
+        "max-h-[calc(100svh-15rem)] min-h-64 overflow-auto rounded-[var(--radius-xl)] bg-[var(--color-card)] transition-opacity",
         isFetching && "opacity-60",
       )}
     >

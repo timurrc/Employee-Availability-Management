@@ -23,10 +23,10 @@ import { useCalendarPage } from "./useCalendarPage";
 const LoadingState = () => (
   <div role="status" aria-label="Загрузка" className="flex flex-col gap-4">
     <Delayed>
-      <Skeleton className="h-28 w-full rounded-[var(--radius-lg)]" />
+      <Skeleton className="h-28 w-full rounded-[var(--radius-xl)]" />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
         {Array.from({ length: 12 }, (_, i) => (
-          <Skeleton key={i} className="h-64 rounded-[var(--radius-lg)]" />
+          <Skeleton key={i} className="h-64 rounded-[var(--radius-xl)]" />
         ))}
       </div>
     </Delayed>

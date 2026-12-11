@@ -20,7 +20,7 @@ const SegmentedControl = <T extends string>({
       role="radiogroup"
       aria-label={label}
       className={cn(
-        "inline-flex rounded-[var(--radius-md)] border border-[var(--color-border-strong)] p-0.5",
+        "inline-flex rounded-[var(--radius-md)] bg-[var(--color-field)] p-0.5",
         className,
       )}
     >
@@ -36,7 +36,7 @@ const SegmentedControl = <T extends string>({
             className={cn(
               "h-7 cursor-pointer rounded-[calc(var(--radius-md)-2px)] px-2.5 text-sm font-medium whitespace-nowrap transition-colors",
               active
-                ? "bg-[var(--color-primary-soft)] text-[var(--color-primary)]"
+                ? "bg-[var(--color-bg)] text-[var(--color-text)] shadow-[var(--shadow-thumb)]"
                 : "text-[var(--color-text-muted)] hover:text-[var(--color-text)]",
             )}
           >

@@ -6,6 +6,7 @@ import ProtectedRoute from "@/components/layouts/ProtectedRoute/ProtectedRoute";
 import { MOCK_TOKEN } from "@/constants/mock";
 import { ROUTES } from "@/constants/routes";
 import { useAuthStore } from "@/store/auth.store";
+import { SIDEBAR_WIDTH } from "@/constants/sidebar";
 import { useUiStore } from "@/store/ui.store";
 import { renderWithProviders } from "@/test/renderWithProviders";
 import MainLayout from "./MainLayout";
@@ -34,7 +35,7 @@ const renderApp = (route: string) =>
 describe("MainLayout", () => {
   beforeEach(() => {
     useAuthStore.getState().logout();
-    useUiStore.setState({ theme: "system", sidebarCollapsed: false });
+    useUiStore.setState({ theme: "system", sidebarWidth: SIDEBAR_WIDTH.initial });
   });
 
   it("навигация по группам, разделы чужой роли не показываются", () => {
@@ -89,6 +90,24 @@ describe("MainLayout", () => {
     expect(option).toHaveAttribute("aria-selected", "true");
     await userEvent.keyboard("{Enter}");
     expect(await screen.findByRole("heading", { name: "Карточка" })).toBeInTheDocument();
+  });
+
+  it("ширина меню меняется с клавиатуры в пределах и сбрасывается двойным кликом", async () => {
+    loginAs("e21", "employee");
+    renderApp(ROUTES.HOME);
+    const handle = screen.getByRole("separator", { name: "Ширина меню" });
+    expect(handle).toHaveAttribute("aria-valuenow", String(SIDEBAR_WIDTH.initial));
+
+    handle.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    expect(useUiStore.getState().sidebarWidth).toBe(SIDEBAR_WIDTH.initial + SIDEBAR_WIDTH.step);
+    await userEvent.keyboard("{End}{ArrowRight}");
+    expect(handle).toHaveAttribute("aria-valuenow", String(SIDEBAR_WIDTH.max));
+    await userEvent.keyboard("{Home}{ArrowLeft}");
+    expect(useUiStore.getState().sidebarWidth).toBe(SIDEBAR_WIDTH.min);
+
+    await userEvent.dblClick(handle);
+    expect(useUiStore.getState().sidebarWidth).toBe(SIDEBAR_WIDTH.initial);
   });
 
   it("гость видит страницу без навигации", () => {

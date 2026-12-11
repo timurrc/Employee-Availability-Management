@@ -24,7 +24,7 @@ const SCALE_OPTIONS = (Object.keys(TIMELINE_SCALES) as TimelineScale[]).map((val
 }));
 
 const FIELD =
-  "h-8 rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-2 text-sm outline-none focus:border-[var(--color-focus)]";
+  "h-8 rounded-[var(--radius-md)] px-2 text-sm bg-[var(--color-field)] transition-colors outline-none hover:bg-[var(--color-surface-3)] focus:bg-[var(--color-bg)] focus:ring-2 focus:ring-[var(--color-focus)]";
 
 const Notice = ({
   tone,
@@ -152,10 +152,10 @@ const TeamPage = () => {
               aria-pressed={on}
               onClick={() => page.toggleType(type)}
               className={cn(
-                "inline-flex h-7 cursor-pointer items-center gap-1 rounded-[var(--radius-full)] border px-2.5 text-sm",
+                "inline-flex h-7 cursor-pointer items-center gap-1 rounded-[var(--radius-full)] px-2.5 text-sm",
                 on
-                  ? [TONE_CLASSES[meta.tone].bg, TONE_CLASSES[meta.tone].fg, "border-transparent"]
-                  : "border-[var(--color-border-strong)] text-[var(--color-text-muted)]",
+                  ? [TONE_CLASSES[meta.tone].bg, TONE_CLASSES[meta.tone].fg]
+                  : "bg-[var(--color-field)] text-[var(--color-text-muted)] hover:bg-[var(--color-surface-3)]",
               )}
             >
               <Icon className="size-3.5" strokeWidth={1.75} aria-hidden />

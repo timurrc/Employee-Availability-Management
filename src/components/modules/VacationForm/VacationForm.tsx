@@ -30,8 +30,7 @@ const MODES: { value: PeriodMode; label: string }[] = [
   { value: "length", label: "Начало + дни" },
 ];
 
-const BLOCK =
-  "flex flex-col gap-2 rounded-[var(--radius-md)] border border-[var(--color-border)] p-3";
+const BLOCK = "flex flex-col gap-2 rounded-[var(--radius-lg)] bg-[var(--color-card)] p-3";
 
 const VacationForm = ({ init, onClose }: VacationFormProps) => {
   const f = useVacationForm(init, onClose);

@@ -3,8 +3,11 @@
 
 @theme static {
   --color-bg: #ffffff;
-  --color-surface: #f7f7f8;
-  --color-surface-2: #f0f0f2;
+  --color-surface: #f8f8fa;
+  --color-surface-2: #f0f0f3;
+  --color-surface-3: #e7e7eb;
+  --color-card: #f8f8fa;
+  --color-field: #f0f0f3;
   --color-elevated: #ffffff;
   --color-border: #e4e4e7;
   --color-border-strong: #d4d4d8;
@@ -62,17 +65,17 @@
   --text-xl: 1.5rem;
   --text-xl--line-height: 2rem;
 
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
   --radius-full: 9999px;
 
   --shadow-pop: 0 4px 16px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-thumb: 0 1px 2px rgb(0 0 0 / 0.08);
   --shadow-modal: 0 16px 48px rgb(0 0 0 / 0.16);
   --color-overlay: rgb(0 0 0 / 0.32);
 
-  --sidebar-w: 240px;
-  --sidebar-w-collapsed: 64px;
   --topbar-h: 56px;
   --grid-row-h: 36px;
   --grid-col-w: 32px;
@@ -83,6 +86,9 @@
     --color-bg: #111113;
     --color-surface: #0b0b0d;
     --color-surface-2: #1f1f23;
+    --color-surface-3: #2a2a30;
+    --color-card: #19191c;
+    --color-field: #222227;
     --color-elevated: #1a1a1e;
     --color-border: #2a2a2f;
     --color-border-strong: #3a3a40;
@@ -128,6 +134,9 @@
   --color-bg: #111113;
   --color-surface: #0b0b0d;
   --color-surface-2: #1f1f23;
+  --color-surface-3: #2a2a30;
+  --color-card: #19191c;
+  --color-field: #222227;
   --color-elevated: #1a1a1e;
   --color-border: #2a2a2f;
   --color-border-strong: #3a3a40;
@@ -179,7 +188,7 @@
     color-scheme: dark;
   }
   body {
-    @apply bg-[var(--color-surface)] font-sans text-[var(--color-text)] antialiased;
+    @apply bg-[var(--color-bg)] font-sans text-[var(--color-text)] antialiased;
     font-size: var(--text-base);
     line-height: var(--text-base--line-height);
     font-feature-settings: "tnum" 1;
@@ -187,6 +196,11 @@
   :focus-visible {
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;
+  }
+  :root[data-resizing],
+  :root[data-resizing] * {
+    cursor: col-resize !important;
+    user-select: none;
   }
   @media (prefers-reduced-motion: reduce) {
     *,

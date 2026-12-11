@@ -1,6 +1,6 @@
 import { format } from "date-fns";
 import { ru } from "date-fns/locale/ru";
-import { HeartPulse, Plus, Search } from "lucide-react";
+import { HeartPulse, Search } from "lucide-react";
 import { Link } from "react-router-dom";
 import AbsentList from "@/components/modules/AbsentList/AbsentList";
 import DepartmentCoverage from "@/components/modules/DepartmentCoverage/DepartmentCoverage";
@@ -59,12 +59,7 @@ const HomePage = () => {
         <HeartPulse aria-hidden />
         Открыть больничный
       </Link>
-    ) : page.role === "admin" ? null : (
-      <Link to={ROUTES.VACATIONS} className={PRIMARY_LINK}>
-        <Plus aria-hidden />
-        Заявка на отпуск
-      </Link>
-    );
+    ) : null;
 
   return (
     <div className="flex flex-col gap-6">
@@ -118,7 +113,7 @@ const HomePage = () => {
                 value={page.query}
                 onChange={(event) => page.setQuery(event.target.value)}
                 placeholder="Поиск по ФИО"
-                className="h-8 w-48 rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-bg)] pr-2 pl-8 text-sm outline-none placeholder:text-[var(--color-text-subtle)] focus:border-[var(--color-focus)]"
+                className="h-8 w-48 rounded-[var(--radius-md)] bg-[var(--color-bg)] pr-2 pl-8 text-sm outline-none placeholder:text-[var(--color-text-subtle)] focus:ring-2 focus:ring-[var(--color-focus)]"
               />
             </label>
           </div>

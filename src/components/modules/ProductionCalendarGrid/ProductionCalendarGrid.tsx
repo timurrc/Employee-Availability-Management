@@ -74,7 +74,7 @@ const ProductionCalendarGrid = ({
           <section
             key={name}
             aria-label={name}
-            className="flex flex-col gap-2 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-elevated)] p-3"
+            className="flex flex-col gap-2 rounded-[var(--radius-xl)] bg-[var(--color-card)] p-4"
           >
             <h3 className="font-medium">{name}</h3>
             <table className="w-full table-fixed border-separate border-spacing-0.5 text-center text-sm">
