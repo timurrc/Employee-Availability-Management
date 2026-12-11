@@ -12,6 +12,7 @@ import EmptyState from "@/components/ui/EmptyState/EmptyState";
 import ErrorState from "@/components/ui/ErrorState/ErrorState";
 import Input from "@/components/ui/Input/Input";
 import Skeleton, { Delayed } from "@/components/ui/Skeleton/Skeleton";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import { ROUTES } from "@/constants/routes";
 import { formatDay, formatDays, plural } from "@/utils/date";
 import { DOCUMENT_STATUS_META, DOCUMENT_TYPE_LABELS } from "@/utils/document";
@@ -82,19 +83,22 @@ const DocumentPage = () => {
     <div className="flex flex-col gap-6">
       {back}
 
-      <header className="flex flex-col gap-2">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <h1 className="text-xl font-semibold tracking-[-0.01em]">
+      <PageHeader
+        title={
+          <>
             <span className="font-mono text-[var(--color-text-muted)]">{document.number}</span> ·{" "}
             {document.title}
-          </h1>
-          <Badge tone={statusMeta.tone}>{statusMeta.label}</Badge>
-        </div>
-        <p className="flex flex-wrap items-baseline gap-x-1 text-[var(--color-text-muted)]">
-          {DOCUMENT_TYPE_LABELS[document.type]} · Автор{" "}
-          {page.author ? <PersonChip person={page.author} variant="inline" /> : "—"} · создан{" "}
-          {formatDay(document.createdAt, today)}
-        </p>
+          </>
+        }
+        description={
+          <>
+            {DOCUMENT_TYPE_LABELS[document.type]} · Автор{" "}
+            {page.author ? <PersonChip person={page.author} variant="inline" /> : "—"} · создан{" "}
+            {formatDay(document.createdAt, today)}
+          </>
+        }
+        actions={<Badge tone={statusMeta.tone}>{statusMeta.label}</Badge>}
+      >
         {page.status === "in_progress" && current && (
           <p>
             Сейчас у{" "}
@@ -116,7 +120,7 @@ const DocumentPage = () => {
         {page.status === "approved" && page.lastDue && (
           <Alert tone="success">Документ согласован всеми участниками маршрута.</Alert>
         )}
-      </header>
+      </PageHeader>
 
       {page.canDecide && (
         <Card title="Ваше решение">

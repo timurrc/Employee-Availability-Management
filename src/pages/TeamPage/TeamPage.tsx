@@ -8,6 +8,7 @@ import Button from "@/components/ui/Button/Button";
 import EmptyState from "@/components/ui/EmptyState/EmptyState";
 import ErrorState from "@/components/ui/ErrorState/ErrorState";
 import SegmentedControl from "@/components/ui/SegmentedControl/SegmentedControl";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import { ABSENCE_META } from "@/constants/absence";
 import { ROUTES, withQuery } from "@/constants/routes";
 import { TONE_CLASSES } from "@/constants/tones";
@@ -57,18 +58,20 @@ const TeamPage = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-xl font-semibold tracking-[-0.01em]">Календарь команды</h1>
-        {page.role !== "admin" && (
-          <Link
-            to={ROUTES.VACATIONS}
-            className="inline-flex h-9 items-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-primary)] px-3.5 font-medium text-[var(--color-on-primary)] hover:bg-[var(--color-primary-hover)]"
-          >
-            <Plus className="size-4" aria-hidden />
-            Заявка на отпуск
-          </Link>
-        )}
-      </header>
+      <PageHeader
+        title="Календарь команды"
+        actions={
+          page.role !== "admin" && (
+            <Link
+              to={ROUTES.VACATIONS}
+              className="inline-flex h-9 items-center gap-2 rounded-[var(--radius-md)] bg-[var(--color-primary)] px-3.5 font-medium text-[var(--color-on-primary)] hover:bg-[var(--color-primary-hover)]"
+            >
+              <Plus className="size-4" aria-hidden />
+              Заявка на отпуск
+            </Link>
+          )
+        }
+      />
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
         <div className="flex flex-wrap items-center gap-2">

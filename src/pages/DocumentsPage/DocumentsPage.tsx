@@ -12,6 +12,7 @@ import SegmentedControl from "@/components/ui/SegmentedControl/SegmentedControl"
 import Select from "@/components/ui/Select/Select";
 import Skeleton, { Delayed } from "@/components/ui/Skeleton/Skeleton";
 import Table, { type TableColumn } from "@/components/ui/Table/Table";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import { buildPath, ROUTES } from "@/constants/routes";
 import { formatDay } from "@/utils/date";
 import {
@@ -157,13 +158,15 @@ const DocumentsPage = () => {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-xl font-semibold tracking-[-0.01em]">Документы</h1>
-        <Button onClick={page.startCreate}>
-          <Plus aria-hidden />
-          Новый документ
-        </Button>
-      </header>
+      <PageHeader
+        title="Документы"
+        actions={
+          <Button onClick={page.startCreate}>
+            <Plus aria-hidden />
+            Новый документ
+          </Button>
+        }
+      />
 
       <div className="flex flex-wrap items-end gap-3">
         <SegmentedControl
