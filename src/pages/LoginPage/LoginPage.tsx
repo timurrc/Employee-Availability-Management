@@ -1,8 +1,9 @@
-import { ArrowRight, CalendarCheck, ExternalLink, LoaderCircle } from "lucide-react";
+import { ArrowRight, CalendarCheck, LoaderCircle } from "lucide-react";
+import DemoFooter from "@/components/modules/DemoFooter/DemoFooter";
 import Avatar from "@/components/ui/Avatar/Avatar";
 import Badge from "@/components/ui/Badge/Badge";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import Skeleton from "@/components/ui/Skeleton/Skeleton";
-import { REPO_URL } from "@/constants/links";
 import { useLoginPage } from "./useLoginPage";
 
 const LoginPage = () => {
@@ -10,18 +11,17 @@ const LoginPage = () => {
 
   return (
     <section className="mx-auto flex max-w-[480px] flex-col gap-8">
-      <header className="flex flex-col items-center gap-2 text-center">
-        <p className="flex items-center gap-2 text-md font-semibold">
-          <CalendarCheck className="size-6 text-[var(--color-primary)]" aria-hidden />
-          Доступность
-        </p>
-        <h1 className="text-xl font-semibold tracking-[-0.01em]">
-          Модуль доступности сотрудников для СЭД
-        </h1>
-        <p className="text-[var(--color-text-muted)]">
-          Демо: данные вымышленные и хранятся в этом браузере.
-        </p>
-      </header>
+      <PageHeader
+        align="center"
+        eyebrow={
+          <p className="flex items-center gap-2 text-md font-semibold">
+            <CalendarCheck className="size-6 text-[var(--color-primary)]" aria-hidden />
+            Доступность
+          </p>
+        }
+        title="Модуль доступности сотрудников для СЭД"
+        description="Демо: данные вымышленные и хранятся в этом браузере."
+      />
 
       <div className="flex flex-col gap-2">
         <h2 className="text-sm font-medium text-[var(--color-text-muted)]">Войти как</h2>
@@ -79,21 +79,7 @@ const LoginPage = () => {
         </ul>
       </div>
 
-      <footer className="flex flex-col gap-2 text-sm text-[var(--color-text-muted)]">
-        <p>
-          С чего начать: войдите сотрудником и откройте «Документы» — в договоре юрист в отпуске,
-          этап можно передать заместителю.
-        </p>
-        <a
-          href={REPO_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1 self-start text-[var(--color-primary)] hover:underline"
-        >
-          Как устроено — README
-          <ExternalLink className="size-3.5" aria-hidden />
-        </a>
-      </footer>
+      <DemoFooter />
     </section>
   );
 };

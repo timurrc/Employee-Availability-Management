@@ -16,6 +16,7 @@ import EmptyState from "@/components/ui/EmptyState/EmptyState";
 import ErrorState from "@/components/ui/ErrorState/ErrorState";
 import SegmentedControl from "@/components/ui/SegmentedControl/SegmentedControl";
 import Skeleton, { Delayed } from "@/components/ui/Skeleton/Skeleton";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import { formatHours, PERIOD_TABS, WEEK_HOURS } from "@/utils/productionCalendar";
 import { useCalendarPage } from "./useCalendarPage";
 
@@ -209,37 +210,41 @@ const CalendarPage = () => {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex flex-wrap items-center gap-4">
-        <h1 className="text-xl font-semibold tracking-[-0.01em]">Производственный календарь</h1>
-        <div className="flex items-center gap-1">
-          <Button variant="ghost" size="icon" aria-label="Предыдущий год" onClick={page.prevYear}>
-            <ChevronLeft aria-hidden />
-          </Button>
-          <span
-            className="min-w-12 text-center text-md font-semibold tabular-nums"
-            aria-live="polite"
-          >
-            {page.year}
-          </span>
-          <Button variant="ghost" size="icon" aria-label="Следующий год" onClick={page.nextYear}>
-            <ChevronRight aria-hidden />
-          </Button>
-        </div>
-        <div className="ml-auto flex flex-wrap gap-2">
-          {page.isAdmin && (
-            <Button variant="secondary" onClick={page.openImport}>
-              <Upload aria-hidden />
-              Импорт JSON
+      <PageHeader
+        title="Производственный календарь"
+        meta={
+          <div className="flex items-center gap-1">
+            <Button variant="ghost" size="icon" aria-label="Предыдущий год" onClick={page.prevYear}>
+              <ChevronLeft aria-hidden />
             </Button>
-          )}
-          {page.data && (
-            <Button variant="secondary" onClick={page.exportYear}>
-              <Download aria-hidden />
-              Экспорт
+            <span
+              className="min-w-12 text-center text-md font-semibold tabular-nums"
+              aria-live="polite"
+            >
+              {page.year}
+            </span>
+            <Button variant="ghost" size="icon" aria-label="Следующий год" onClick={page.nextYear}>
+              <ChevronRight aria-hidden />
             </Button>
-          )}
-        </div>
-      </header>
+          </div>
+        }
+        actions={
+          <>
+            {page.isAdmin && (
+              <Button variant="secondary" onClick={page.openImport}>
+                <Upload aria-hidden />
+                Импорт JSON
+              </Button>
+            )}
+            {page.data && (
+              <Button variant="secondary" onClick={page.exportYear}>
+                <Download aria-hidden />
+                Экспорт
+              </Button>
+            )}
+          </>
+        }
+      />
 
       {content}
 

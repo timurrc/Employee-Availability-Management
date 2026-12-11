@@ -2,8 +2,10 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import { MOCK_TOKEN } from "@/constants/mock";
+import { shiftISODate } from "@/core/calendar";
 import { useAuthStore } from "@/store/auth.store";
 import { renderWithProviders } from "@/test/renderWithProviders";
+import { todayISO } from "@/utils/date";
 import DeadlinesPage from "./DeadlinesPage";
 
 describe("DeadlinesPage", () => {
@@ -33,8 +35,10 @@ describe("DeadlinesPage", () => {
   });
 
   it("с учётом отсутствия исполнителя", async () => {
+    // Отпуск Кузнецова в моках — с +5 по +18 день от сегодня: старт берём внутри него
+    const from = shiftISODate(todayISO(), 6);
     renderWithProviders(<DeadlinesPage />, {
-      route: "/deadlines?from=2026-12-02&days=3&employee=e19",
+      route: `/deadlines?from=${from}&days=3&employee=e19`,
     });
     expect(await screen.findByText(/Если ждать выхода —/)).toBeInTheDocument();
     expect(screen.getByText(/Или передать Новиков С\./)).toBeInTheDocument();

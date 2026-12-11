@@ -9,6 +9,7 @@ import Input from "@/components/ui/Input/Input";
 import SegmentedControl from "@/components/ui/SegmentedControl/SegmentedControl";
 import Select from "@/components/ui/Select/Select";
 import Skeleton, { Delayed } from "@/components/ui/Skeleton/Skeleton";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import { fromISODate, shiftISODate } from "@/core/calendar";
 import type { ISODate } from "@/types/common.types";
 import { shortName } from "@/utils/availability";
@@ -79,7 +80,7 @@ const DeadlinesPage = () => {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-xl font-semibold tracking-[-0.01em]">Сроки</h1>
+      <PageHeader title="Сроки" />
       <SegmentedControl
         label="Режим"
         value={page.mode}

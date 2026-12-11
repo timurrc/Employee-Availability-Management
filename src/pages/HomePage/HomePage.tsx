@@ -10,6 +10,7 @@ import Card from "@/components/ui/Card/Card";
 import ErrorState from "@/components/ui/ErrorState/ErrorState";
 import SegmentedControl from "@/components/ui/SegmentedControl/SegmentedControl";
 import Skeleton, { Delayed } from "@/components/ui/Skeleton/Skeleton";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import { fromISODate } from "@/core/calendar";
 import { ROUTES } from "@/constants/routes";
 import { formatDay } from "@/utils/date";
@@ -67,17 +68,11 @@ const HomePage = () => {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-xl font-semibold tracking-[-0.01em]">
-            Сегодня, {format(fromISODate(today), "EEEE d MMMM", { locale: ru })}
-          </h1>
-          <p className="text-[var(--color-text-muted)]">
-            {dayContext}.{nextOff}
-          </p>
-        </div>
-        {mainAction}
-      </header>
+      <PageHeader
+        title={`Сегодня, ${format(fromISODate(today), "EEEE d MMMM", { locale: ru })}`}
+        description={`${dayContext}.${nextOff}`}
+        actions={mainAction}
+      />
 
       {page.documents.isLoading ? (
         <Card title="Ждут вашего действия" flush>

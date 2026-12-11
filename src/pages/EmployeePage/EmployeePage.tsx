@@ -12,6 +12,7 @@ import Card from "@/components/ui/Card/Card";
 import EmptyState from "@/components/ui/EmptyState/EmptyState";
 import ErrorState from "@/components/ui/ErrorState/ErrorState";
 import Skeleton, { Delayed } from "@/components/ui/Skeleton/Skeleton";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import { APPROVAL_STATUS_META } from "@/constants/absence";
 import { buildPath, ROUTES } from "@/constants/routes";
 import { describeStatus } from "@/utils/availability";
@@ -80,11 +81,11 @@ const EmployeePage = () => {
     <div className="flex flex-col gap-6">
       {back}
 
-      <header className="flex flex-wrap items-start gap-4">
-        <Avatar name={employee.fullName} size="xl" ring={view?.ring} soon={view?.soon} />
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <h1 className="text-xl font-semibold tracking-[-0.01em]">{employee.fullName}</h1>
-          <p className="flex flex-wrap items-baseline gap-x-1 text-[var(--color-text-muted)]">
+      <PageHeader
+        leading={<Avatar name={employee.fullName} size="xl" ring={view?.ring} soon={view?.soon} />}
+        title={employee.fullName}
+        description={
+          <>
             {employee.position}
             {page.department && <> · {page.department.name}</>}
             {page.manager && (
@@ -93,16 +94,18 @@ const EmployeePage = () => {
                 · Руководитель: <PersonChip person={page.manager} variant="inline" />
               </>
             )}
-          </p>
-        </div>
-        <a
-          href={`mailto:${employee.email}`}
-          className="inline-flex h-9 items-center gap-2 rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-elevated)] px-3.5 font-medium hover:bg-[var(--color-surface-2)]"
-        >
-          <Mail className="size-4" aria-hidden />
-          Написать
-        </a>
-      </header>
+          </>
+        }
+        actions={
+          <a
+            href={`mailto:${employee.email}`}
+            className="inline-flex h-9 items-center gap-2 rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-elevated)] px-3.5 font-medium hover:bg-[var(--color-surface-2)]"
+          >
+            <Mail className="size-4" aria-hidden />
+            Написать
+          </a>
+        }
+      />
 
       {page.isStatusError || !page.status ? (
         <Card title="Сейчас">

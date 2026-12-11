@@ -10,6 +10,7 @@ import Card from "@/components/ui/Card/Card";
 import ErrorState from "@/components/ui/ErrorState/ErrorState";
 import SegmentedControl from "@/components/ui/SegmentedControl/SegmentedControl";
 import Skeleton, { Delayed } from "@/components/ui/Skeleton/Skeleton";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import { shortName } from "@/utils/availability";
 import { formatPeriod } from "@/utils/date";
 import { useVacationsPage } from "./useVacationsPage";
@@ -83,13 +84,15 @@ const VacationsPage = () => {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-xl font-semibold tracking-[-0.01em]">Отпуска</h1>
-        <Button onClick={() => page.openForm()}>
-          <Plus aria-hidden />
-          Новая заявка
-        </Button>
-      </header>
+      <PageHeader
+        title="Отпуска"
+        actions={
+          <Button onClick={() => page.openForm()}>
+            <Plus aria-hidden />
+            Новая заявка
+          </Button>
+        }
+      />
 
       {page.tabs.length > 1 && (
         <SegmentedControl

@@ -13,6 +13,7 @@ import Input from "@/components/ui/Input/Input";
 import SegmentedControl from "@/components/ui/SegmentedControl/SegmentedControl";
 import Select from "@/components/ui/Select/Select";
 import Skeleton, { Delayed } from "@/components/ui/Skeleton/Skeleton";
+import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import { plural } from "@/utils/date";
 import { SICK_TABS } from "@/utils/sickLeave";
 import { useSickLeavesPage } from "./useSickLeavesPage";
@@ -80,13 +81,15 @@ const SickLeavesPage = () => {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-xl font-semibold tracking-[-0.01em]">Больничные</h1>
-        <Button onClick={page.openForm}>
-          <Plus aria-hidden />
-          Открыть больничный
-        </Button>
-      </header>
+      <PageHeader
+        title="Больничные"
+        actions={
+          <Button onClick={page.openForm}>
+            <Plus aria-hidden />
+            Открыть больничный
+          </Button>
+        }
+      />
 
       {page.overlapTotal > 0 && !page.onlyOverlaps && (
         <Alert
