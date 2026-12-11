@@ -26,8 +26,8 @@ const Select = ({ label, error, hint, id, className, children, ...props }: Selec
           aria-invalid={Boolean(error)}
           aria-describedby={error || hint ? noteId : undefined}
           className={cn(
-            "h-9 w-full cursor-pointer appearance-none rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-bg)] pr-9 pl-3 transition-colors outline-none focus:border-[var(--color-focus)]",
-            error && "border-[var(--color-danger)]",
+            "h-9 w-full cursor-pointer appearance-none rounded-[var(--radius-md)] bg-[var(--color-field)] pr-9 pl-3 transition-colors outline-none hover:bg-[var(--color-surface-3)] focus:bg-[var(--color-bg)] focus:ring-2 focus:ring-[var(--color-focus)]",
+            error && "ring-2 ring-[var(--color-danger)]",
             className,
           )}
           {...props}

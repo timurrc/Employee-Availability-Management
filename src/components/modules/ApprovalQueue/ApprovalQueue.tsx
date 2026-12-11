@@ -69,7 +69,7 @@ const RowDetails = ({
     : [];
 
   return (
-    <div className="flex flex-col gap-3 border-t border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3">
+    <div className="mx-3 mb-3 flex flex-col gap-3 rounded-[var(--radius-lg)] bg-[var(--color-bg)] p-3">
       {groups.length > 0 && (
         <TeamTimeline
           columns={columns}

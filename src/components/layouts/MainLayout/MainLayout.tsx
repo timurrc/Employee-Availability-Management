@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState, type CSSProperties } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import { Outlet, useLocation } from "react-router-dom";
 import Container from "@/components/layouts/Container/Container";
@@ -6,9 +6,10 @@ import Sidebar from "@/components/modules/Sidebar/Sidebar";
 import Topbar from "@/components/modules/Topbar/Topbar";
 import ErrorFallback from "@/components/ui/ErrorFallback/ErrorFallback";
 import PageLoader from "@/components/ui/PageLoader/PageLoader";
+import ResizeHandle from "@/components/ui/ResizeHandle/ResizeHandle";
+import { SIDEBAR_WIDTH } from "@/constants/sidebar";
 import { selectIsAuth, useAuthStore } from "@/store/auth.store";
 import { useUiStore } from "@/store/ui.store";
-import { cn } from "@/utils/cn";
 
 const Page = ({ pathname }: { pathname: string }) => (
   <ErrorBoundary FallbackComponent={ErrorFallback} resetKeys={[pathname]}>
@@ -21,14 +22,20 @@ const Page = ({ pathname }: { pathname: string }) => (
 const MainLayout = () => {
   const { pathname } = useLocation();
   const isAuth = useAuthStore(selectIsAuth);
-  const collapsed = useUiStore((state) => state.sidebarCollapsed);
+  const sidebarWidth = useUiStore((state) => state.sidebarWidth);
+  const setSidebarWidth = useUiStore((state) => state.setSidebarWidth);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   const [prevPath, setPrevPath] = useState(pathname);
   if (prevPath !== pathname) {
     setPrevPath(pathname);
     setDrawerOpen(false);
   }
+
+  useEffect(() => {
+    panelRef.current?.scrollTo?.({ top: 0 });
+  }, [pathname]);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -39,7 +46,7 @@ const MainLayout = () => {
 
   if (!isAuth) {
     return (
-      <main className="min-h-svh py-12 md:py-20">
+      <main className="min-h-svh bg-[var(--color-bg)] py-12 md:py-20">
         <Container>
           <Page pathname={pathname} />
         </Container>
@@ -48,37 +55,48 @@ const MainLayout = () => {
   }
 
   return (
-    <div className="flex min-h-svh">
-      <aside
-        className={cn(
-          "sticky top-0 hidden h-svh shrink-0 border-r border-[var(--color-border)] md:block md:w-[var(--sidebar-w-collapsed)]",
-          collapsed ? "xl:w-[var(--sidebar-w-collapsed)]" : "xl:w-[var(--sidebar-w)]",
-        )}
-      >
+    <div
+      className="flex min-h-svh bg-[var(--color-surface)] lg:h-svh lg:overflow-hidden"
+      style={{ "--sidebar-w": `${sidebarWidth}px` } as CSSProperties}
+    >
+      <aside className="hidden w-[var(--sidebar-w)] max-w-[40vw] shrink-0 lg:block">
         <Sidebar />
       </aside>
+      <ResizeHandle
+        label="Ширина меню"
+        value={sidebarWidth}
+        min={SIDEBAR_WIDTH.min}
+        max={SIDEBAR_WIDTH.max}
+        step={SIDEBAR_WIDTH.step}
+        onChange={setSidebarWidth}
+        onReset={() => setSidebarWidth(SIDEBAR_WIDTH.initial)}
+        className="hidden shrink-0 py-5 lg:flex"
+      />
 
       {drawerOpen && (
         <div
-          className="fixed inset-0 z-40 md:hidden"
+          className="fixed inset-0 z-40 lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Меню"
         >
           <div
-            className="absolute inset-0 bg-black/40"
+            className="absolute inset-0 bg-[var(--color-overlay)]"
             onClick={() => setDrawerOpen(false)}
             aria-hidden
           />
-          <div className="absolute inset-y-0 left-0 w-[85%] max-w-80 border-r border-[var(--color-border)] shadow-[var(--shadow-modal)]">
-            <Sidebar mode="drawer" onNavigate={() => setDrawerOpen(false)} />
+          <div className="absolute inset-y-0 left-0 w-[85%] max-w-80 shadow-[var(--shadow-modal)]">
+            <Sidebar onNavigate={() => setDrawerOpen(false)} />
           </div>
         </div>
       )}
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div
+        ref={panelRef}
+        className="flex min-w-0 flex-1 flex-col bg-[var(--color-bg)] lg:my-3 lg:mr-3 lg:overflow-y-auto lg:rounded-[var(--radius-xl)]"
+      >
         <Topbar onOpenMenu={() => setDrawerOpen(true)} />
-        <main className="flex-1 py-4 md:py-6">
+        <main className="flex-1 py-5 md:py-8">
           <Container>
             <Page pathname={pathname} />
           </Container>

@@ -158,7 +158,7 @@ const DeadlinesPage = () => {
       {page.isLoading ? (
         <div role="status" aria-label="Загрузка">
           <Delayed>
-            <Skeleton className="h-40 w-full rounded-[var(--radius-lg)]" />
+            <Skeleton className="h-40 w-full rounded-[var(--radius-xl)]" />
           </Delayed>
         </div>
       ) : add ? (

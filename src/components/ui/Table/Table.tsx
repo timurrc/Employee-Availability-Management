@@ -71,7 +71,7 @@ const Table = <T,>({
       <div className={cn("overflow-x-auto", renderCard && "hidden md:block")}>
         <table className="w-full border-collapse text-sm">
           <caption className="sr-only">{caption}</caption>
-          <thead className="sticky top-0 z-10 bg-[var(--color-elevated)]">
+          <thead className="sticky top-0 z-10 bg-[var(--color-card)]">
             <tr className="border-b border-[var(--color-border)]">
               {columns.map((column) => {
                 const active = sort?.key === column.key;

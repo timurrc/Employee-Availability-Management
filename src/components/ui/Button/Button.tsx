@@ -5,9 +5,8 @@ import { cn } from "@/utils/cn";
 const VARIANTS = {
   primary:
     "bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:bg-[var(--color-primary-hover)]",
-  secondary:
-    "border border-[var(--color-border-strong)] bg-[var(--color-elevated)] text-[var(--color-text)] hover:bg-[var(--color-surface-2)]",
-  ghost: "bg-transparent text-[var(--color-text)] hover:bg-[var(--color-surface-2)]",
+  secondary: "bg-[var(--color-field)] text-[var(--color-text)] hover:bg-[var(--color-surface-3)]",
+  ghost: "bg-transparent text-[var(--color-text)] hover:bg-[var(--color-surface-3)]",
   danger: "bg-[var(--color-danger)] text-[var(--color-bg)] hover:opacity-90",
 } as const;
 

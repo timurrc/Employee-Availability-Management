@@ -18,7 +18,7 @@ import { useVacationsPage } from "./useVacationsPage";
 const LoadingState = () => (
   <div role="status" aria-label="Загрузка" className="flex flex-col gap-3">
     <Delayed>
-      <Skeleton className="h-28 w-full rounded-[var(--radius-lg)]" />
+      <Skeleton className="h-28 w-full rounded-[var(--radius-xl)]" />
       {[0, 1, 2].map((i) => (
         <Skeleton key={i} className="h-14 w-full" />
       ))}

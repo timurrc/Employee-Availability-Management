@@ -71,8 +71,8 @@ const DurationInput = ({
         }}
         onBlur={() => !isValid && setText(String(value))}
         className={cn(
-          "h-7 w-14 rounded-[var(--radius-sm)] border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-2 text-right text-[var(--color-text)] tabular-nums outline-none focus:border-[var(--color-focus)]",
-          !isValid && "border-[var(--color-danger)]",
+          "h-7 w-14 rounded-[var(--radius-sm)] bg-[var(--color-field)] px-2 text-right text-[var(--color-text)] tabular-nums transition-colors outline-none hover:bg-[var(--color-surface-3)] focus:bg-[var(--color-bg)] focus:ring-2 focus:ring-[var(--color-focus)]",
+          !isValid && "ring-2 ring-[var(--color-danger)]",
         )}
       />
       раб. дн.
@@ -278,10 +278,10 @@ const RouteStep = ({
     >
       <span
         className={cn(
-          "mt-1 flex size-6 shrink-0 items-center justify-center rounded-full border text-sm font-medium tabular-nums",
+          "mt-1 flex size-6 shrink-0 items-center justify-center rounded-full text-sm font-medium tabular-nums",
           step.status === "approved"
-            ? "border-[var(--color-success)] text-[var(--color-success)]"
-            : "border-[var(--color-border-strong)] text-[var(--color-text-muted)]",
+            ? "bg-[var(--color-success-bg)] text-[var(--color-success)]"
+            : "bg-[var(--color-field)] text-[var(--color-text-muted)]",
         )}
         aria-hidden
       >

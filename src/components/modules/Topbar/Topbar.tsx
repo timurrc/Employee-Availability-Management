@@ -25,9 +25,9 @@ const Topbar = ({ onOpenMenu }: TopbarProps) => {
   const { next, label, icon: ThemeIcon } = NEXT_THEME[theme];
 
   return (
-    <header className="sticky top-0 z-30 flex h-[var(--topbar-h)] shrink-0 items-center gap-2 border-b border-[var(--color-border)] bg-[var(--color-surface)]/95 px-4 backdrop-blur md:px-6">
+    <header className="sticky top-0 z-30 flex h-[var(--topbar-h)] shrink-0 items-center gap-2 bg-[var(--color-surface)]/95 px-4 backdrop-blur md:px-6 lg:hidden">
       {searchOpen ? (
-        <div className="flex flex-1 items-center gap-2 md:hidden">
+        <>
           <EmployeeSearch autoFocus onDone={() => setSearchOpen(false)} className="max-w-none" />
           <Button
             variant="ghost"
@@ -37,44 +37,32 @@ const Topbar = ({ onOpenMenu }: TopbarProps) => {
           >
             <X aria-hidden />
           </Button>
-        </div>
+        </>
       ) : (
         <>
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label="Открыть меню"
-            onClick={onOpenMenu}
-            className="md:hidden"
-          >
+          <Button variant="ghost" size="icon" aria-label="Открыть меню" onClick={onOpenMenu}>
             <Menu aria-hidden />
           </Button>
-          <p className="flex-1 truncate font-medium md:hidden">{section?.label ?? "Доступность"}</p>
+          <p className="flex-1 truncate font-medium">{section?.label ?? "Доступность"}</p>
           <Button
             variant="ghost"
             size="icon"
             aria-label="Найти сотрудника"
             onClick={() => setSearchOpen(true)}
-            className="md:hidden"
           >
             <Search aria-hidden />
           </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={`${label}. Переключить`}
+            title={label}
+            onClick={() => setTheme(next)}
+          >
+            <ThemeIcon aria-hidden />
+          </Button>
         </>
       )}
-
-      <EmployeeSearch className="hidden md:block" />
-      <div className="hidden flex-1 md:block" />
-
-      <Button
-        variant="ghost"
-        size="icon"
-        aria-label={`${label}. Переключить`}
-        title={label}
-        onClick={() => setTheme(next)}
-        className={searchOpen ? "max-md:hidden" : undefined}
-      >
-        <ThemeIcon aria-hidden />
-      </Button>
     </header>
   );
 };

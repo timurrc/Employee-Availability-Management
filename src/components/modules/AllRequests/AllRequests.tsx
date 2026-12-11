@@ -154,7 +154,7 @@ const AllRequests = ({
         renderCard={(a) => {
           const person = employeeById(a.employeeId);
           return (
-            <div className="flex flex-col gap-1.5 rounded-[var(--radius-md)] border border-[var(--color-border)] p-3">
+            <div className="flex flex-col gap-1.5 rounded-[var(--radius-lg)] bg-[var(--color-bg)] p-3">
               {person && <PersonChip person={person} variant="inline" date={today} />}
               <div className="flex flex-wrap items-center gap-2 text-sm">
                 <AbsenceTag type={a.type} />

@@ -96,7 +96,7 @@ const EmployeeSearch = ({ autoFocus, onDone, className }: EmployeeSearchProps) =
         aria-controls={listId}
         aria-autocomplete="list"
         aria-activedescendant={showList && results.length ? optionId(active) : undefined}
-        placeholder="Найти сотрудника…"
+        placeholder="Найти сотрудника"
         value={query}
         onChange={(event) => {
           setQuery(event.target.value);
@@ -106,9 +106,9 @@ const EmployeeSearch = ({ autoFocus, onDone, className }: EmployeeSearchProps) =
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
         onKeyDown={onKeyDown}
-        className="h-9 w-full rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg)] pr-14 pl-9 outline-none placeholder:text-[var(--color-text-subtle)] focus:border-[var(--color-focus)] [&::-webkit-search-cancel-button]:hidden"
+        className="h-9 w-full rounded-[var(--radius-md)] bg-[var(--color-bg)] pr-12 pl-9 outline-none placeholder:text-[var(--color-text-subtle)] focus:ring-2 focus:ring-[var(--color-focus)] [&::-webkit-search-cancel-button]:hidden"
       />
-      <kbd className="pointer-events-none absolute top-1/2 right-2 hidden -translate-y-1/2 rounded-[var(--radius-sm)] border border-[var(--color-border)] px-1.5 text-xs text-[var(--color-text-subtle)] md:block">
+      <kbd className="pointer-events-none absolute top-1/2 right-2 hidden -translate-y-1/2 rounded-[var(--radius-sm)] bg-[var(--color-surface-2)] px-1.5 py-0.5 font-sans text-xs text-[var(--color-text-muted)] lg:block">
         ⌘K
       </kbd>
 
@@ -117,7 +117,7 @@ const EmployeeSearch = ({ autoFocus, onDone, className }: EmployeeSearchProps) =
           id={listId}
           role="listbox"
           aria-label="Сотрудники"
-          className="absolute top-full z-50 mt-1 flex max-h-96 w-full flex-col overflow-y-auto rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-elevated)] p-1 shadow-[var(--shadow-pop)]"
+          className="absolute top-full left-0 z-50 mt-1 flex max-h-96 w-full min-w-80 flex-col overflow-y-auto rounded-[var(--radius-lg)] bg-[var(--color-elevated)] p-1 shadow-[var(--shadow-pop)] max-lg:min-w-0"
         >
           {results.length === 0 ? (
             <li className="flex items-center gap-2 px-3 py-3 text-[var(--color-text-muted)]">

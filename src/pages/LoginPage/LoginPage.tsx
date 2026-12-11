@@ -25,15 +25,15 @@ const LoginPage = () => {
 
       <div className="flex flex-col gap-2">
         <h2 className="text-sm font-medium text-[var(--color-text-muted)]">Войти как</h2>
-        <ul className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-elevated)]">
+        <ul className="flex flex-col gap-0.5 overflow-hidden rounded-[var(--radius-xl)]">
           {accounts.map(({ employeeId, label, hint, name, position }) => (
-            <li key={employeeId} className="border-b border-[var(--color-border)] last:border-b-0">
+            <li key={employeeId}>
               <button
                 type="button"
                 onClick={() => onSelect(employeeId)}
                 disabled={Boolean(pendingId) || isLoading}
                 aria-describedby={`login-hint-${employeeId}`}
-                className="flex min-h-16 w-full cursor-pointer items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-[var(--color-surface-2)] disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex min-h-16 w-full cursor-pointer items-center gap-3 bg-[var(--color-card)] px-4 py-3 text-left transition-colors hover:bg-[var(--color-surface-2)] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {name ? (
                   <Avatar name={name} size="lg" />

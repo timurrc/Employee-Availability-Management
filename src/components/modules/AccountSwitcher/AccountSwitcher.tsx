@@ -12,7 +12,6 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import Avatar from "@/components/ui/Avatar/Avatar";
 import { ROLE_LABELS } from "@/constants/roles";
 import type { Theme } from "@/store/ui.store";
-import { cn } from "@/utils/cn";
 import { useAccountSwitcher } from "./useAccountSwitcher";
 
 const THEMES: { value: Theme; label: string; icon: typeof Sun }[] = [
@@ -21,15 +20,10 @@ const THEMES: { value: Theme; label: string; icon: typeof Sun }[] = [
   { value: "dark", label: "Тёмная", icon: Moon },
 ];
 
-interface AccountSwitcherProps {
-  compact?: boolean;
-  compactOnTablet?: boolean;
-}
-
 const itemClass =
   "flex w-full cursor-pointer items-center gap-2.5 rounded-[var(--radius-md)] px-2 py-1.5 text-left outline-none hover:bg-[var(--color-surface-2)] focus-visible:bg-[var(--color-surface-2)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50";
 
-const AccountSwitcher = ({ compact = false, compactOnTablet = false }: AccountSwitcherProps) => {
+const AccountSwitcher = () => {
   const { user, accounts, switchTo, pendingId, theme, setTheme, resetDemo, isResetting, logout } =
     useAccountSwitcher();
   const [open, setOpen] = useState(false);
@@ -71,7 +65,6 @@ const AccountSwitcher = ({ compact = false, compactOnTablet = false }: AccountSw
   };
 
   const roleLabel = ROLE_LABELS[user.role];
-  const hideText = cn(compact ? "hidden" : compactOnTablet && "md:max-xl:hidden");
 
   return (
     <div ref={rootRef} className="relative">
@@ -82,12 +75,8 @@ const AccountSwitcher = ({ compact = false, compactOnTablet = false }: AccountSw
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
         aria-label={`Учётная запись: ${user.name}, ${roleLabel} · демо`}
-        title={compact ? `${user.name} · ${roleLabel}` : undefined}
         onClick={() => setOpen((value) => !value)}
-        className={cn(
-          "flex w-full cursor-pointer items-center gap-2.5 rounded-[var(--radius-md)] p-1.5 text-left hover:bg-[var(--color-surface-2)]",
-          (compact || compactOnTablet) && (compact ? "justify-center" : "md:max-xl:justify-center"),
-        )}
+        className="flex w-full cursor-pointer items-center gap-2.5 rounded-[var(--radius-md)] p-1.5 text-left hover:bg-[var(--color-surface-2)]"
       >
         {pendingId ? (
           <LoaderCircle
@@ -97,16 +86,13 @@ const AccountSwitcher = ({ compact = false, compactOnTablet = false }: AccountSw
         ) : (
           <Avatar name={user.name} size="md" />
         )}
-        <span className={cn("flex min-w-0 flex-1 flex-col", hideText)}>
+        <span className="flex min-w-0 flex-1 flex-col">
           <span className="truncate font-medium">{user.name}</span>{" "}
           <span className="truncate text-sm text-[var(--color-text-muted)]">
             {roleLabel} · демо
           </span>
         </span>
-        <ChevronsUpDown
-          className={cn("size-4 shrink-0 text-[var(--color-text-subtle)]", hideText)}
-          aria-hidden
-        />
+        <ChevronsUpDown className="size-4 shrink-0 text-[var(--color-text-subtle)]" aria-hidden />
       </button>
 
       {open && (
@@ -116,7 +102,7 @@ const AccountSwitcher = ({ compact = false, compactOnTablet = false }: AccountSw
           role="menu"
           aria-label="Учётная запись"
           onKeyDown={onMenuKey}
-          className="absolute bottom-full left-0 z-50 mb-2 flex w-72 flex-col gap-0.5 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-elevated)] p-1.5 shadow-[var(--shadow-pop)]"
+          className="absolute bottom-full left-0 z-50 mb-2 flex w-72 flex-col gap-0.5 rounded-[var(--radius-lg)] bg-[var(--color-elevated)] p-1.5 shadow-[var(--shadow-pop)]"
         >
           <p className="px-2 pt-1 pb-1.5 text-xs font-medium text-[var(--color-text-subtle)] uppercase">
             Демо: войти как
