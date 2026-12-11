@@ -1,4 +1,4 @@
-import { ChevronLeft, FileQuestion, Send, UserPlus } from "lucide-react";
+import { FileQuestion, Send, UserPlus } from "lucide-react";
 import { Link } from "react-router-dom";
 import AddApprover from "@/components/modules/ApprovalRoute/AddApprover";
 import RouteStep from "@/components/modules/ApprovalRoute/RouteStep";
@@ -6,6 +6,7 @@ import RejectDialog from "@/components/modules/ApprovalQueue/RejectDialog";
 import PersonChip from "@/components/modules/PersonChip/PersonChip";
 import Alert from "@/components/ui/Alert/Alert";
 import Badge from "@/components/ui/Badge/Badge";
+import Breadcrumbs from "@/components/ui/Breadcrumbs/Breadcrumbs";
 import Button from "@/components/ui/Button/Button";
 import Card from "@/components/ui/Card/Card";
 import EmptyState from "@/components/ui/EmptyState/EmptyState";
@@ -28,16 +29,6 @@ const LoadingState = () => (
       ))}
     </Delayed>
   </div>
-);
-
-const back = (
-  <Link
-    to={ROUTES.DOCUMENTS}
-    className="inline-flex items-center gap-1 self-start text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
-  >
-    <ChevronLeft className="size-4" aria-hidden />
-    Документы
-  </Link>
 );
 
 const DocumentPage = () => {
@@ -80,7 +71,10 @@ const DocumentPage = () => {
 
   return (
     <div className="flex flex-col gap-6">
-      {back}
+      <Breadcrumbs
+        className="-mb-3 -ml-1"
+        items={[{ label: "Документы", to: ROUTES.DOCUMENTS }, { label: document.number }]}
+      />
 
       <PageHeader
         title={
